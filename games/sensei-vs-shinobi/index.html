@@ -283,7 +283,7 @@ details summary { cursor: pointer; font-weight: 500; font-size: 15px; width: fit
           <h2 id="shinobiH" data-i18n="shinobiTitle">The Shinobi</h2>
           <p class="role" data-i18n="shinobiSmall">Student</p>
           <label class="field"><span data-i18n="studentNameL">Student name</span><input type="text" id="studentName" dir="auto" maxlength="24" placeholder="Aiko" data-i18n-ph="studentPh"></label>
-          <p class="hint" data-i18n="shinobiHint">The ninja carries four weapons: katana, nunchaku, shuriken and kusarigama. Each wrong answer knocks one away and takes 25% health. Each right answer lands a strike worth 25% of the teacher's health.</p>
+          <p class="hint" data-i18n="shinobiHint">The ninja carries four weapons: a pencil katana, nunchaku, shuriken and kusarigama. Each wrong answer knocks one away and takes 25% health. Each right answer lands a strike worth 25% of the teacher's health.</p>
         </div>
       </section>
       <div class="vs-mark" aria-hidden="true">VS</div>
@@ -298,7 +298,7 @@ details summary { cursor: pointer; font-weight: 500; font-size: 15px; width: fit
           <div class="col">
             <label class="btn"><span data-i18n="uploadPhoto">Upload teacher photo</span><input type="file" id="photoFile" accept="image/*"></label>
             <label class="field"><span data-i18n="zoom">Zoom</span><input type="range" id="photoZoom" min="1" max="3.5" step="0.05" value="1.3"></label>
-            <button class="btn quiet" id="photoClear" type="button" data-i18n="drawnFace">Use drawn face</button>
+            <button class="btn quiet" id="photoClear" type="button" data-i18n="drawnFace">Use the Sensei's own face</button>
           </div>
         </div>
           <p class="hint" data-i18n="photoHint">The photo becomes the fighter's face. Drag the circle to center the face, then zoom to fit.</p>
@@ -395,6 +395,7 @@ details summary { cursor: pointer; font-weight: 500; font-size: 15px; width: fit
   </div>
 </section>
 
+<script src="models.js"></script>
 <script>
 'use strict';
 /* =========================================================
@@ -429,7 +430,7 @@ function seeded(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; 
 /* =========================================================
    Language: English and Arabic (Arabic is kept as escapes so the source stays ASCII)
    ========================================================= */
-const I18N = { en: {"h1a": "Sensei", "h1vs": "vs", "h1b": "Shinobi", "tagline": "A quiz duel beneath Mount Fuji. Every right answer is a ninja strike on the teacher. Every wrong one costs the ninja a weapon and a quarter of their health.", "senseiTitle": "The Sensei", "senseiSmall": "Teacher", "teacherNameL": "Teacher name", "teacherPh": "Mr. Tanaka", "uploadPhoto": "Upload teacher photo", "zoom": "Zoom", "drawnFace": "Use drawn face", "photoHint": "The photo becomes the fighter's face. Drag the circle to center the face, then zoom to fit.", "shinobiTitle": "The Shinobi", "shinobiSmall": "Student", "studentNameL": "Student name", "studentPh": "Aiko", "shinobiHint": "The ninja carries four weapons: katana, nunchaku, shuriken and kusarigama. Each wrong answer knocks one away and takes 25% health. Each right answer lands a strike worth 25% of the teacher's health.", "optVoiceL": "Announcer voice", "optMusicL": "Music", "timerL": "Answer time limit", "t0": "No limit", "t15": "15 seconds", "t30": "30 seconds", "t60": "60 seconds", "scrollTitle": "Question Scroll", "scrollSmall": "Excel sheet", "scrollHint": "One question per row. Fill Option A to D for multiple choice and put the letter (or the option text) in Answer. Leave the options empty for a typed answer; separate accepted answers with |. Explanation is optional and is shown after each answer. Questions can be in English or Arabic.", "colQ": "Question", "colA": "Option A", "colB": "Option B", "colC": "Option C", "colD": "Option D", "colAns": "Answer", "colExp": "Explanation", "ex1q": "What is 7 x 8?", "ex1ans": "B", "ex1exp": "7 x 8 = 56", "ex2q": "12 squared is?", "uploadXls": "Upload Excel / CSV", "tplDownload": "Download Excel template", "tplCopy": "Copy template rows", "loadSample": "Load sample questions", "clearQ": "Clear all", "pasteL": "Or paste rows straight from Excel", "pastePh": "Select the rows in Excel, copy, and paste them here", "pasteAdd": "Add pasted rows", "manualSummary": "Write a question by hand", "mQ": "Question", "mA": "Option A", "mB": "Option B", "mC": "Option C", "mD": "Option D", "mAns": "Answer (letter or text)", "mExp": "Explanation (optional)", "mAdd": "Add question", "startBtn": "Enter the Dojo", "quit": "Quit", "typeAnswer": "Type your answer", "strike": "Strike!", "keyhint": "Keys 1-4 or A-D to answer", "correctL": "Correct", "wrongL": "Wrong", "accL": "Accuracy", "reviewTitle": "Lesson review", "reviewSmall": "All questions this match", "rematch": "Rematch", "toSetup": "Change questions or fighters", "langLabel": "Language", "soundOn": "Sound: on", "soundOff": "Sound: off", "noPhoto1": "No photo", "noPhoto2": "drawn face used", "qcount": "{n} questions ready", "qcount1": "1 question ready", "qcountNone": "No questions yet: the sample set will be used", "answerItem": "Answer: {a}", "typedItem": "Typed answer: {a}", "or": " or ", "removeQ": "Remove question {n}", "importAdded": "{src}: added {n} question(s).", "importNone": "{src}: no questions found. Check the column order.", "importSkipped": " Skipped {n}: {list}.", "rowNoAns": "row {r}: no answer", "rowBadAns": "row {r}: answer \"{a}\" is not one of the options", "xlsMissing": "The Excel reader could not load. Save the sheet as CSV and upload that, or paste the rows below.", "readErr": "Could not read {f}: {e}", "tplStarted": "Template download started. If nothing downloads here, use \"Copy template rows\" and paste into a blank Excel sheet.", "tplBlocked": "Download is blocked here. Use \"Copy template rows\" and paste into Excel.", "tplCopied": "Template copied. Paste into cell A1 of a blank Excel sheet; each value lands in its own column.", "tplCopyFallback": "Copying is blocked here. The template is selected in the paste box; press Ctrl+C (Cmd+C) to copy it.", "samplesLoaded": "Loaded {n} sample questions.", "srcPasted": "Pasted rows", "srcManual": "Manual entry", "qnum": "Question {n}", "secs": "{n}s", "fbRight": "Correct! Strike now!", "fbWrong": "Wrong! The answer was {a}.", "fbTime": "Time's up! The answer was {a}.", "lsRight": "Correct: {a}", "lsWrong": "Not quite. Answer: {a}", "lsTime": "Time ran out. Answer: {a}", "timeRanOut": "(time ran out)", "blank": "(blank)", "letters": "ABCD", "optLabel": "{l}) {o}", "resWin": "{s} defeats Sensei {t}!", "resLose": "Sensei {t} wins this round", "subFlawless": "Flawless victory: not a single wrong answer.", "subWin": "The student surpasses the master. Review the misses below to stay sharp.", "subLose": "Every wrong answer is a lesson. Study the review below and try again.", "revRight": "Answered {a}", "revWrong": "Answered {g}. Correct: {c}", "hudQ": "QUESTION", "senseiName": "Sensei {t}", "introTitle": "SENSEI vs SHINOBI", "ironTeacher": "THE IRON TEACHER", "shinobiStudent": "THE SHINOBI STUDENT", "round1": "ROUND 1", "fight": "FIGHT!", "mv_katana": "IAI LIGHTNING SLASH", "mv_shuriken": "SHURIKEN STORM", "mv_nunchaku": "NUNCHAKU FURY", "mv_kusarigama": "CHAIN SICKLE SNARE", "mv_kick": "WHIRLWIND KICK", "mv_shadow": "SHADOW STEP", "mv_storm": "AUTUMN LEAF STORM", "mv_ruler": "RULER OF LAW", "mv_chalk": "CHALK BARRAGE", "mv_book": "TEXTBOOK SLAM", "mv_punch": "DETENTION PUNCH", "finalExam": "FINAL EXAM", "senseiFinisher": "SENSEI FINISHER", "popHit": ["WHAM!", "POW!", "SMACK!", "CRACK!"], "popSmall": ["WHAP!", "BAP!", "THOK!"], "popChalk": ["TAK!", "TOK!", "PAK!"], "pw_slash": "SLASH!", "pw_thunk": "THUNK!", "pw_krak": "KRAK!", "pw_knee": "KNEE!", "pw_kick": "KICK!", "pw_behind": "BEHIND YOU!", "pw_whack": "WHACK!", "pw_chalked": "CHALKED!", "pw_smack": "SMACK!", "pw_detention": "DETENTION!", "lost": "LOST {w}!", "w_katana": "KATANA", "w_nunchaku": "NUNCHAKU", "w_shuriken": "SHURIKEN", "w_kusarigama": "KUSARIGAMA", "finishHim": "FINISH HIM!", "seeMe": "SEE ME AFTER CLASS", "senseiWins": "SENSEI WINS", "hitBooks": "{s}, time to hit the books!", "wins": "{s} WINS", "flawless": "FLAWLESS VICTORY", "surpasses": "THE STUDENT SURPASSES THE MASTER", "shobuSub": "SHOBU ARI", "v_sensei": "Sensei {t}", "v_round": "Round one.", "v_fight": "Fight!", "v_finish": "Finish him!", "v_dismissed": "Class dismissed.", "v_wins": "{s} wins!", "v_flawless": "{s} wins. Flawless victory!", "v_lines": ["Wrong answer!", "See me after class!", "Did you even study?", "Pop quiz!", "Detention!"], "v_kiai": ["Hi-yah!", "Hah!", "Eiyah!"], "viewL": "Graphics", "view3d": "3D", "view2d": "2D classic (for slower computers)", "streak": "{n} IN A ROW!"}, ar: {"h1a": "\u0627\u0644\u0633\u064a\u0646\u0633\u064a", "h1vs": "\u0636\u062f", "h1b": "\u0627\u0644\u0634\u064a\u0646\u0648\u0628\u064a", "tagline": "\u0645\u0628\u0627\u0631\u0632\u0629 \u0623\u0633\u0626\u0644\u0629 \u0639\u0646\u062f \u0633\u0641\u062d \u062c\u0628\u0644 \u0641\u0648\u062c\u064a. \u0643\u0644 \u0625\u062c\u0627\u0628\u0629 \u0635\u062d\u064a\u062d\u0629 \u0636\u0631\u0628\u0629 \u0646\u064a\u0646\u062c\u0627 \u0639\u0644\u0649 \u0627\u0644\u0645\u0639\u0644\u0651\u0645\u060c \u0648\u0643\u0644 \u0625\u062c\u0627\u0628\u0629 \u062e\u0627\u0637\u0626\u0629 \u062a\u064f\u0641\u0642\u062f \u0627\u0644\u0646\u064a\u0646\u062c\u0627 \u0633\u0644\u0627\u062d\u064b\u0627 \u0648\u0631\u0628\u0639 \u0635\u062d\u062a\u0647.", "senseiTitle": "\u0627\u0644\u0633\u064a\u0646\u0633\u064a", "senseiSmall": "\u0627\u0644\u0645\u0639\u0644\u0651\u0645", "teacherNameL": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0639\u0644\u0651\u0645", "teacherPh": "\u0627\u0644\u0623\u0633\u062a\u0627\u0630 \u0623\u062d\u0645\u062f", "uploadPhoto": "\u0627\u0631\u0641\u0639 \u0635\u0648\u0631\u0629 \u0627\u0644\u0645\u0639\u0644\u0651\u0645", "zoom": "\u0627\u0644\u062a\u0643\u0628\u064a\u0631", "drawnFace": "\u0627\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0648\u062c\u0647 \u0627\u0644\u0645\u0631\u0633\u0648\u0645", "photoHint": "\u062a\u0635\u0628\u062d \u0627\u0644\u0635\u0648\u0631\u0629 \u0648\u062c\u0647 \u0627\u0644\u0645\u0642\u0627\u062a\u0644. \u0627\u0633\u062d\u0628 \u0627\u0644\u062f\u0627\u0626\u0631\u0629 \u0644\u062a\u0648\u0633\u064a\u0637 \u0627\u0644\u0648\u062c\u0647\u060c \u062b\u0645 \u0643\u0628\u0651\u0631 \u0627\u0644\u0635\u0648\u0631\u0629 \u0644\u0636\u0628\u0637\u0647\u0627.", "shinobiTitle": "\u0627\u0644\u0634\u064a\u0646\u0648\u0628\u064a", "shinobiSmall": "\u0627\u0644\u0637\u0627\u0644\u0628", "studentNameL": "\u0627\u0633\u0645 \u0627\u0644\u0637\u0627\u0644\u0628", "studentPh": "\u0633\u0627\u0631\u0629", "shinobiHint": "\u064a\u062d\u0645\u0644 \u0627\u0644\u0646\u064a\u0646\u062c\u0627 \u0623\u0631\u0628\u0639\u0629 \u0623\u0633\u0644\u062d\u0629: \u0627\u0644\u0643\u0627\u062a\u0627\u0646\u0627 \u0648\u0627\u0644\u0646\u0646\u0634\u0627\u0643\u0648 \u0648\u0627\u0644\u0634\u0648\u0631\u064a\u0643\u0646 \u0648\u0627\u0644\u0643\u0648\u0633\u0627\u0631\u064a\u063a\u0627\u0645\u0627. \u0643\u0644 \u0625\u062c\u0627\u0628\u0629 \u062e\u0627\u0637\u0626\u0629 \u062a\u064f\u0633\u0642\u0637 \u0633\u0644\u0627\u062d\u064b\u0627 \u0648\u062a\u062e\u0635\u0645 25% \u0645\u0646 \u0635\u062d\u062a\u0647\u060c \u0648\u0643\u0644 \u0625\u062c\u0627\u0628\u0629 \u0635\u062d\u064a\u062d\u0629 \u062a\u064f\u0646\u0632\u0644 \u0636\u0631\u0628\u0629 \u062a\u062e\u0635\u0645 25% \u0645\u0646 \u0635\u062d\u0629 \u0627\u0644\u0645\u0639\u0644\u0651\u0645.", "optVoiceL": "\u0635\u0648\u062a \u0627\u0644\u0645\u0639\u0644\u0651\u0642", "optMusicL": "\u0627\u0644\u0645\u0648\u0633\u064a\u0642\u0649", "timerL": "\u0645\u0647\u0644\u0629 \u0627\u0644\u0625\u062c\u0627\u0628\u0629", "t0": "\u0628\u0644\u0627 \u062d\u062f", "t15": "15 \u062b\u0627\u0646\u064a\u0629", "t30": "30 \u062b\u0627\u0646\u064a\u0629", "t60": "60 \u062b\u0627\u0646\u064a\u0629", "scrollTitle": "\u0644\u0641\u0627\u0641\u0629 \u0627\u0644\u0623\u0633\u0626\u0644\u0629", "scrollSmall": "\u0648\u0631\u0642\u0629 Excel", "scrollHint": "\u0633\u0624\u0627\u0644 \u0648\u0627\u062d\u062f \u0641\u064a \u0643\u0644 \u0635\u0641. \u0627\u0645\u0644\u0623 \u0627\u0644\u062e\u064a\u0627\u0631\u0627\u062a \u0645\u0646 \u0623 \u0625\u0644\u0649 \u062f \u0644\u0644\u0627\u062e\u062a\u064a\u0627\u0631 \u0645\u0646 \u0645\u062a\u0639\u062f\u062f\u060c \u0648\u0636\u0639 \u062d\u0631\u0641 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 (\u0623\u060c \u0628\u060c \u062c\u060c \u062f \u0623\u0648 A \u0625\u0644\u0649 D) \u0623\u0648 \u0646\u0635 \u0627\u0644\u062e\u064a\u0627\u0631 \u0641\u064a \u0639\u0645\u0648\u062f \u0627\u0644\u0625\u062c\u0627\u0628\u0629. \u0627\u062a\u0631\u0643 \u0627\u0644\u062e\u064a\u0627\u0631\u0627\u062a \u0641\u0627\u0631\u063a\u0629 \u0644\u0625\u062c\u0627\u0628\u0629 \u0645\u0643\u062a\u0648\u0628\u0629\u060c \u0648\u0627\u0641\u0635\u0644 \u0628\u064a\u0646 \u0627\u0644\u0625\u062c\u0627\u0628\u0627\u062a \u0627\u0644\u0645\u0642\u0628\u0648\u0644\u0629 \u0628\u0627\u0644\u0631\u0645\u0632 |. \u0627\u0644\u0634\u0631\u062d \u0627\u062e\u062a\u064a\u0627\u0631\u064a \u0648\u064a\u0638\u0647\u0631 \u0628\u0639\u062f \u0643\u0644 \u0625\u062c\u0627\u0628\u0629. \u064a\u0645\u0643\u0646 \u0643\u062a\u0627\u0628\u0629 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0628\u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0623\u0648 \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629.", "colQ": "\u0627\u0644\u0633\u0624\u0627\u0644", "colA": "\u0627\u0644\u062e\u064a\u0627\u0631 \u0623", "colB": "\u0627\u0644\u062e\u064a\u0627\u0631 \u0628", "colC": "\u0627\u0644\u062e\u064a\u0627\u0631 \u062c", "colD": "\u0627\u0644\u062e\u064a\u0627\u0631 \u062f", "colAns": "\u0627\u0644\u0625\u062c\u0627\u0628\u0629", "colExp": "\u0627\u0644\u0634\u0631\u062d", "ex1q": "\u0643\u0645 \u064a\u0633\u0627\u0648\u064a 7 \u00d7 8\u061f", "ex1ans": "\u0628", "ex1exp": "7 \u00d7 8 = 56", "ex2q": "\u0645\u0627 \u0645\u0631\u0628\u0639 \u0627\u0644\u0639\u062f\u062f 12\u061f", "uploadXls": "\u0627\u0631\u0641\u0639 \u0645\u0644\u0641 Excel \u0623\u0648 CSV", "tplDownload": "\u062a\u0646\u0632\u064a\u0644 \u0642\u0627\u0644\u0628 Excel", "tplCopy": "\u0646\u0633\u062e \u0635\u0641\u0648\u0641 \u0627\u0644\u0642\u0627\u0644\u0628", "loadSample": "\u062a\u062d\u0645\u064a\u0644 \u0623\u0633\u0626\u0644\u0629 \u0646\u0645\u0648\u0630\u062c\u064a\u0629", "clearQ": "\u0645\u0633\u062d \u0627\u0644\u0643\u0644", "pasteL": "\u0623\u0648 \u0627\u0644\u0635\u0642 \u0627\u0644\u0635\u0641\u0648\u0641 \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 Excel", "pastePh": "\u062d\u062f\u0651\u062f \u0627\u0644\u0635\u0641\u0648\u0641 \u0641\u064a Excel \u0648\u0627\u0646\u0633\u062e\u0647\u0627 \u062b\u0645 \u0627\u0644\u0635\u0642\u0647\u0627 \u0647\u0646\u0627", "pasteAdd": "\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0635\u0641\u0648\u0641 \u0627\u0644\u0645\u0644\u0635\u0642\u0629", "manualSummary": "\u0627\u0643\u062a\u0628 \u0633\u0624\u0627\u0644\u064b\u0627 \u064a\u062f\u0648\u064a\u064b\u0627", "mQ": "\u0627\u0644\u0633\u0624\u0627\u0644", "mA": "\u0627\u0644\u062e\u064a\u0627\u0631 \u0623", "mB": "\u0627\u0644\u062e\u064a\u0627\u0631 \u0628", "mC": "\u0627\u0644\u062e\u064a\u0627\u0631 \u062c", "mD": "\u0627\u0644\u062e\u064a\u0627\u0631 \u062f", "mAns": "\u0627\u0644\u0625\u062c\u0627\u0628\u0629 (\u062d\u0631\u0641 \u0623\u0648 \u0646\u0635)", "mExp": "\u0627\u0644\u0634\u0631\u062d (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)", "mAdd": "\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0633\u0624\u0627\u0644", "startBtn": "\u0627\u062f\u062e\u0644 \u0627\u0644\u062f\u0648\u062c\u0648", "quit": "\u062e\u0631\u0648\u062c", "typeAnswer": "\u0627\u0643\u062a\u0628 \u0625\u062c\u0627\u0628\u062a\u0643", "strike": "\u0627\u0636\u0631\u0628!", "keyhint": "\u0627\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u0641\u0627\u062a\u064a\u062d 1-4 \u0644\u0644\u0625\u062c\u0627\u0628\u0629", "correctL": "\u0635\u062d\u064a\u062d\u0629", "wrongL": "\u062e\u0627\u0637\u0626\u0629", "accL": "\u0627\u0644\u062f\u0642\u0629", "reviewTitle": "\u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u062f\u0631\u0633", "reviewSmall": "\u0643\u0644 \u0623\u0633\u0626\u0644\u0629 \u0647\u0630\u0647 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629", "rematch": "\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629", "toSetup": "\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0623\u0648 \u0627\u0644\u0645\u0642\u0627\u062a\u0644\u064a\u0646", "langLabel": "\u0627\u0644\u0644\u063a\u0629", "soundOn": "\u0627\u0644\u0635\u0648\u062a: \u064a\u0639\u0645\u0644", "soundOff": "\u0627\u0644\u0635\u0648\u062a: \u0645\u062a\u0648\u0642\u0641", "noPhoto1": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0635\u0648\u0631\u0629", "noPhoto2": "\u0633\u064a\u064f\u0633\u062a\u062e\u062f\u0645 \u0648\u062c\u0647 \u0645\u0631\u0633\u0648\u0645", "qcount": "\u0639\u062f\u062f \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u062c\u0627\u0647\u0632\u0629: {n}", "qcount1": "\u0633\u0624\u0627\u0644 \u0648\u0627\u062d\u062f \u062c\u0627\u0647\u0632", "qcountNone": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0623\u0633\u0626\u0644\u0629 \u0628\u0639\u062f: \u0633\u062a\u064f\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629", "answerItem": "\u0627\u0644\u0625\u062c\u0627\u0628\u0629: {a}", "typedItem": "\u0625\u062c\u0627\u0628\u0629 \u0645\u0643\u062a\u0648\u0628\u0629: {a}", "or": " \u0623\u0648 ", "removeQ": "\u062d\u0630\u0641 \u0627\u0644\u0633\u0624\u0627\u0644 {n}", "importAdded": "{src}: \u062a\u0645\u062a \u0625\u0636\u0627\u0641\u0629 {n} \u0645\u0646 \u0627\u0644\u0623\u0633\u0626\u0644\u0629.", "importNone": "{src}: \u0644\u0645 \u064a\u064f\u0639\u062b\u0631 \u0639\u0644\u0649 \u0623\u0633\u0626\u0644\u0629. \u062a\u062d\u0642\u0651\u0642 \u0645\u0646 \u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0623\u0639\u0645\u062f\u0629.", "importSkipped": " \u062a\u0645 \u062a\u062e\u0637\u064a {n}: {list}.", "rowNoAns": "\u0627\u0644\u0635\u0641 {r}: \u0644\u0627 \u062a\u0648\u062c\u062f \u0625\u062c\u0627\u0628\u0629", "rowBadAns": "\u0627\u0644\u0635\u0641 {r}: \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u00ab{a}\u00bb \u0644\u064a\u0633\u062a \u0645\u0646 \u0627\u0644\u062e\u064a\u0627\u0631\u0627\u062a", "xlsMissing": "\u062a\u0639\u0630\u0651\u0631 \u062a\u062d\u0645\u064a\u0644 \u0642\u0627\u0631\u0626 Excel. \u0627\u062d\u0641\u0638 \u0627\u0644\u0648\u0631\u0642\u0629 \u0628\u0635\u064a\u063a\u0629 CSV \u0648\u0627\u0631\u0641\u0639\u0647\u0627\u060c \u0623\u0648 \u0627\u0644\u0635\u0642 \u0627\u0644\u0635\u0641\u0648\u0641 \u0623\u062f\u0646\u0627\u0647.", "readErr": "\u062a\u0639\u0630\u0651\u0631\u062a \u0642\u0631\u0627\u0621\u0629 {f}: {e}", "tplStarted": "\u0628\u062f\u0623 \u062a\u0646\u0632\u064a\u0644 \u0627\u0644\u0642\u0627\u0644\u0628. \u0625\u0646 \u0644\u0645 \u064a\u064f\u0646\u0632\u064e\u0651\u0644 \u0634\u064a\u0621 \u0647\u0646\u0627\u060c \u0627\u0633\u062a\u062e\u062f\u0645 \u00ab\u0646\u0633\u062e \u0635\u0641\u0648\u0641 \u0627\u0644\u0642\u0627\u0644\u0628\u00bb \u0648\u0627\u0644\u0635\u0642\u0647\u0627 \u0641\u064a \u0648\u0631\u0642\u0629 Excel \u0641\u0627\u0631\u063a\u0629.", "tplBlocked": "\u0627\u0644\u062a\u0646\u0632\u064a\u0644 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d \u0647\u0646\u0627. \u0627\u0633\u062a\u062e\u062f\u0645 \u00ab\u0646\u0633\u062e \u0635\u0641\u0648\u0641 \u0627\u0644\u0642\u0627\u0644\u0628\u00bb \u0648\u0627\u0644\u0635\u0642\u0647\u0627 \u0641\u064a Excel.", "tplCopied": "\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0642\u0627\u0644\u0628. \u0627\u0644\u0635\u0642\u0647 \u0641\u064a \u0627\u0644\u062e\u0644\u064a\u0629 A1 \u0645\u0646 \u0648\u0631\u0642\u0629 Excel \u0641\u0627\u0631\u063a\u0629\u060c \u0648\u0633\u062a\u0648\u0636\u0639 \u0643\u0644 \u0642\u064a\u0645\u0629 \u0641\u064a \u0639\u0645\u0648\u062f\u0647\u0627.", "tplCopyFallback": "\u0627\u0644\u0646\u0633\u062e \u063a\u064a\u0631 \u0645\u062a\u0627\u062d \u0647\u0646\u0627. \u0627\u0644\u0642\u0627\u0644\u0628 \u0645\u062d\u062f\u064e\u0651\u062f \u0641\u064a \u0645\u0631\u0628\u0639 \u0627\u0644\u0644\u0635\u0642\u061b \u0627\u0636\u063a\u0637 Ctrl+C (\u0623\u0648 Cmd+C) \u0644\u0646\u0633\u062e\u0647.", "samplesLoaded": "\u062a\u0645 \u062a\u062d\u0645\u064a\u0644 {n} \u0645\u0646 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629.", "srcPasted": "\u0627\u0644\u0635\u0641\u0648\u0641 \u0627\u0644\u0645\u0644\u0635\u0642\u0629", "srcManual": "\u0625\u062f\u062e\u0627\u0644 \u064a\u062f\u0648\u064a", "qnum": "\u0627\u0644\u0633\u0624\u0627\u0644 {n}", "secs": "{n} \u062b", "fbRight": "\u0625\u062c\u0627\u0628\u0629 \u0635\u062d\u064a\u062d\u0629! \u0627\u0636\u0631\u0628 \u0627\u0644\u0622\u0646!", "fbWrong": "\u062e\u0637\u0623! \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0635\u062d\u064a\u062d\u0629: {a}.", "fbTime": "\u0627\u0646\u062a\u0647\u0649 \u0627\u0644\u0648\u0642\u062a! \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0635\u062d\u064a\u062d\u0629: {a}.", "lsRight": "\u0635\u062d\u064a\u062d: {a}", "lsWrong": "\u0644\u064a\u0633 \u062a\u0645\u0627\u0645\u064b\u0627. \u0627\u0644\u0625\u062c\u0627\u0628\u0629: {a}", "lsTime": "\u0627\u0646\u062a\u0647\u0649 \u0627\u0644\u0648\u0642\u062a. \u0627\u0644\u0625\u062c\u0627\u0628\u0629: {a}", "timeRanOut": "(\u0627\u0646\u062a\u0647\u0649 \u0627\u0644\u0648\u0642\u062a)", "blank": "(\u0641\u0627\u0631\u063a\u0629)", "letters": "\u0623\u0628\u062c\u062f", "optLabel": "({l}) {o}", "resWin": "{s} \u064a\u0647\u0632\u0645 \u0627\u0644\u0633\u064a\u0646\u0633\u064a {t}!", "resLose": "\u0627\u0644\u0633\u064a\u0646\u0633\u064a {t} \u064a\u0641\u0648\u0632 \u0628\u0647\u0630\u0647 \u0627\u0644\u062c\u0648\u0644\u0629", "subFlawless": "\u0627\u0646\u062a\u0635\u0627\u0631 \u0643\u0627\u0645\u0644: \u0644\u0627 \u0625\u062c\u0627\u0628\u0629 \u062e\u0627\u0637\u0626\u0629 \u0648\u0627\u062d\u062f\u0629.", "subWin": "\u0627\u0644\u062a\u0644\u0645\u064a\u0630 \u062a\u0641\u0648\u0651\u0642 \u0639\u0644\u0649 \u0627\u0644\u0645\u0639\u0644\u0651\u0645. \u0631\u0627\u062c\u0639 \u0627\u0644\u0623\u062e\u0637\u0627\u0621 \u0623\u062f\u0646\u0627\u0647 \u0644\u062a\u0628\u0642\u0649 \u0645\u062a\u064a\u0642\u0638\u064b\u0627.", "subLose": "\u0643\u0644 \u0625\u062c\u0627\u0628\u0629 \u062e\u0627\u0637\u0626\u0629 \u062f\u0631\u0633. \u0627\u062f\u0631\u0633 \u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629 \u0623\u062f\u0646\u0627\u0647 \u0648\u062d\u0627\u0648\u0644 \u0645\u062c\u062f\u062f\u064b\u0627.", "revRight": "\u0623\u062c\u0628\u062a: {a}", "revWrong": "\u0623\u062c\u0628\u062a: {g}. \u0627\u0644\u0635\u062d\u064a\u062d: {c}", "hudQ": "\u0627\u0644\u0633\u0624\u0627\u0644", "senseiName": "\u0627\u0644\u0633\u064a\u0646\u0633\u064a {t}", "introTitle": "\u0627\u0644\u0633\u064a\u0646\u0633\u064a \u0636\u062f \u0627\u0644\u0634\u064a\u0646\u0648\u0628\u064a", "ironTeacher": "\u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0627\u0644\u062d\u062f\u064a\u062f\u064a", "shinobiStudent": "\u0627\u0644\u0637\u0627\u0644\u0628 \u0627\u0644\u0634\u064a\u0646\u0648\u0628\u064a", "round1": "\u0627\u0644\u062c\u0648\u0644\u0629 1", "fight": "\u0642\u0627\u062a\u0644!", "mv_katana": "\u0636\u0631\u0628\u0629 \u0627\u0644\u0628\u0631\u0642 \u0627\u0644\u062e\u0627\u0637\u0641\u0629", "mv_shuriken": "\u0639\u0627\u0635\u0641\u0629 \u0627\u0644\u0634\u0648\u0631\u064a\u0643\u0646", "mv_nunchaku": "\u063a\u0636\u0628 \u0627\u0644\u0646\u0646\u0634\u0627\u0643\u0648", "mv_kusarigama": "\u0641\u062e \u0627\u0644\u0645\u0646\u062c\u0644 \u0648\u0627\u0644\u0633\u0644\u0633\u0644\u0629", "mv_kick": "\u0631\u0643\u0644\u0629 \u0627\u0644\u0625\u0639\u0635\u0627\u0631", "mv_shadow": "\u062e\u0637\u0648\u0629 \u0627\u0644\u0638\u0644", "mv_storm": "\u0639\u0627\u0635\u0641\u0629 \u0623\u0648\u0631\u0627\u0642 \u0627\u0644\u062e\u0631\u064a\u0641", "mv_ruler": "\u0645\u0633\u0637\u0631\u0629 \u0627\u0644\u0642\u0627\u0646\u0648\u0646", "mv_chalk": "\u0648\u0627\u0628\u0644 \u0627\u0644\u0637\u0628\u0627\u0634\u064a\u0631", "mv_book": "\u0635\u0641\u0639\u0629 \u0627\u0644\u0643\u062a\u0627\u0628 \u0627\u0644\u0645\u062f\u0631\u0633\u064a", "mv_punch": "\u0644\u0643\u0645\u0629 \u0627\u0644\u0639\u0642\u0627\u0628", "finalExam": "\u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u0646\u0647\u0627\u0626\u064a", "senseiFinisher": "\u0627\u0644\u0636\u0631\u0628\u0629 \u0627\u0644\u0642\u0627\u0636\u064a\u0629 \u0644\u0644\u0633\u064a\u0646\u0633\u064a", "popHit": ["\u0628\u0648\u0645!", "\u0637\u0627\u062e!", "\u0628\u0627\u0645!", "\u0643\u0631\u0627\u0643!"], "popSmall": ["\u0637\u0642!", "\u0628\u0642!", "\u0637\u062e!"], "popChalk": ["\u062a\u0643!", "\u0637\u0643!", "\u0628\u0643!"], "pw_slash": "\u0634\u064e\u0642!", "pw_thunk": "\u0637\u0642!", "pw_krak": "\u0643\u0631\u0627\u0643!", "pw_knee": "\u0631\u0643\u0628\u0629!", "pw_kick": "\u0631\u0643\u0644\u0629!", "pw_behind": "\u062e\u0644\u0641\u0643!", "pw_whack": "\u0637\u0627\u062e!", "pw_chalked": "\u0637\u0628\u0627\u0634\u064a\u0631!", "pw_smack": "\u0635\u0641\u0639\u0629!", "pw_detention": "\u0639\u0642\u0627\u0628!", "lost": "\u0633\u0642\u0637\u062a {w}!", "w_katana": "\u0627\u0644\u0643\u0627\u062a\u0627\u0646\u0627", "w_nunchaku": "\u0627\u0644\u0646\u0646\u0634\u0627\u0643\u0648", "w_shuriken": "\u0627\u0644\u0634\u0648\u0631\u064a\u0643\u0646", "w_kusarigama": "\u0627\u0644\u0643\u0648\u0633\u0627\u0631\u064a\u063a\u0627\u0645\u0627", "finishHim": "\u0623\u062c\u0647\u0632 \u0639\u0644\u064a\u0647!", "seeMe": "\u0631\u0627\u062c\u0639\u0646\u064a \u0628\u0639\u062f \u0627\u0644\u062d\u0635\u0629", "senseiWins": "\u0627\u0644\u0633\u064a\u0646\u0633\u064a \u064a\u0641\u0648\u0632", "hitBooks": "{s}\u060c \u062d\u0627\u0646 \u0648\u0642\u062a \u0627\u0644\u0645\u0630\u0627\u0643\u0631\u0629!", "wins": "{s} \u064a\u0641\u0648\u0632", "flawless": "\u0627\u0646\u062a\u0635\u0627\u0631 \u0643\u0627\u0645\u0644", "surpasses": "\u0627\u0644\u062a\u0644\u0645\u064a\u0630 \u062a\u0641\u0648\u0651\u0642 \u0639\u0644\u0649 \u0627\u0644\u0645\u0639\u0644\u0651\u0645", "shobuSub": "\u062d\u064f\u0633\u0645 \u0627\u0644\u0646\u0632\u0627\u0644", "v_sensei": "\u0627\u0644\u0633\u064a\u0646\u0633\u064a {t}", "v_round": "\u0627\u0644\u062c\u0648\u0644\u0629 \u0627\u0644\u0623\u0648\u0644\u0649.", "v_fight": "\u0642\u0627\u062a\u0644!", "v_finish": "\u0623\u062c\u0647\u0632 \u0639\u0644\u064a\u0647!", "v_dismissed": "\u0627\u0646\u062a\u0647\u062a \u0627\u0644\u062d\u0635\u0629.", "v_wins": "{s} \u064a\u0641\u0648\u0632!", "v_flawless": "{s} \u064a\u0641\u0648\u0632. \u0627\u0646\u062a\u0635\u0627\u0631 \u0643\u0627\u0645\u0644!", "v_lines": ["\u0625\u062c\u0627\u0628\u0629 \u062e\u0627\u0637\u0626\u0629!", "\u0631\u0627\u062c\u0639\u0646\u064a \u0628\u0639\u062f \u0627\u0644\u062d\u0635\u0629!", "\u0647\u0644 \u0630\u0627\u0643\u0631\u062a \u0623\u0635\u0644\u064b\u0627\u061f", "\u0627\u062e\u062a\u0628\u0627\u0631 \u0645\u0641\u0627\u062c\u0626!", "\u0639\u0642\u0627\u0628!"], "v_kiai": ["\u0647\u064a\u0651\u0627!", "\u0647\u0627\u0647!"], "viewL": "\u0627\u0644\u0631\u0633\u0648\u0645\u064a\u0627\u062a", "view3d": "\u062b\u0644\u0627\u062b\u064a \u0627\u0644\u0623\u0628\u0639\u0627\u062f", "view2d": "\u062b\u0646\u0627\u0626\u064a \u0627\u0644\u0623\u0628\u0639\u0627\u062f (\u0644\u0644\u0623\u062c\u0647\u0632\u0629 \u0627\u0644\u0623\u0628\u0637\u0623)", "streak": "{n} \u0639\u0644\u0649 \u0627\u0644\u062a\u0648\u0627\u0644\u064a!"} };
+const I18N = { en: {"h1a": "Sensei", "h1vs": "vs", "h1b": "Shinobi", "tagline": "A quiz duel beneath Mount Fuji. Every right answer is a ninja strike on the teacher. Every wrong one costs the ninja a weapon and a quarter of their health.", "senseiTitle": "The Sensei", "senseiSmall": "Teacher", "teacherNameL": "Teacher name", "teacherPh": "Mr. Tanaka", "uploadPhoto": "Upload teacher photo", "zoom": "Zoom", "drawnFace": "Use the Sensei's own face", "photoHint": "The photo becomes the fighter's face. Drag the circle to center the face, then zoom to fit.", "shinobiTitle": "The Shinobi", "shinobiSmall": "Student", "studentNameL": "Student name", "studentPh": "Aiko", "shinobiHint": "The ninja carries four weapons: a pencil katana, nunchaku, shuriken and kusarigama. Each wrong answer knocks one away and takes 25% health. Each right answer lands a strike worth 25% of the teacher's health.", "optVoiceL": "Announcer voice", "optMusicL": "Music", "timerL": "Answer time limit", "t0": "No limit", "t15": "15 seconds", "t30": "30 seconds", "t60": "60 seconds", "scrollTitle": "Question Scroll", "scrollSmall": "Excel sheet", "scrollHint": "One question per row. Fill Option A to D for multiple choice and put the letter (or the option text) in Answer. Leave the options empty for a typed answer; separate accepted answers with |. Explanation is optional and is shown after each answer. Questions can be in English or Arabic.", "colQ": "Question", "colA": "Option A", "colB": "Option B", "colC": "Option C", "colD": "Option D", "colAns": "Answer", "colExp": "Explanation", "ex1q": "What is 7 x 8?", "ex1ans": "B", "ex1exp": "7 x 8 = 56", "ex2q": "12 squared is?", "uploadXls": "Upload Excel / CSV", "tplDownload": "Download Excel template", "tplCopy": "Copy template rows", "loadSample": "Load sample questions", "clearQ": "Clear all", "pasteL": "Or paste rows straight from Excel", "pastePh": "Select the rows in Excel, copy, and paste them here", "pasteAdd": "Add pasted rows", "manualSummary": "Write a question by hand", "mQ": "Question", "mA": "Option A", "mB": "Option B", "mC": "Option C", "mD": "Option D", "mAns": "Answer (letter or text)", "mExp": "Explanation (optional)", "mAdd": "Add question", "startBtn": "Enter the Dojo", "quit": "Quit", "typeAnswer": "Type your answer", "strike": "Strike!", "keyhint": "Keys 1-4 or A-D to answer", "correctL": "Correct", "wrongL": "Wrong", "accL": "Accuracy", "reviewTitle": "Lesson review", "reviewSmall": "All questions this match", "rematch": "Rematch", "toSetup": "Change questions or fighters", "langLabel": "Language", "soundOn": "Sound: on", "soundOff": "Sound: off", "noPhoto1": "No photo", "noPhoto2": "the Sensei's own face", "qcount": "{n} questions ready", "qcount1": "1 question ready", "qcountNone": "No questions yet: the sample set will be used", "answerItem": "Answer: {a}", "typedItem": "Typed answer: {a}", "or": " or ", "removeQ": "Remove question {n}", "importAdded": "{src}: added {n} question(s).", "importNone": "{src}: no questions found. Check the column order.", "importSkipped": " Skipped {n}: {list}.", "rowNoAns": "row {r}: no answer", "rowBadAns": "row {r}: answer \"{a}\" is not one of the options", "xlsMissing": "The Excel reader could not load. Save the sheet as CSV and upload that, or paste the rows below.", "readErr": "Could not read {f}: {e}", "tplStarted": "Template download started. If nothing downloads here, use \"Copy template rows\" and paste into a blank Excel sheet.", "tplBlocked": "Download is blocked here. Use \"Copy template rows\" and paste into Excel.", "tplCopied": "Template copied. Paste into cell A1 of a blank Excel sheet; each value lands in its own column.", "tplCopyFallback": "Copying is blocked here. The template is selected in the paste box; press Ctrl+C (Cmd+C) to copy it.", "samplesLoaded": "Loaded {n} sample questions.", "srcPasted": "Pasted rows", "srcManual": "Manual entry", "qnum": "Question {n}", "secs": "{n}s", "fbRight": "Correct! Strike now!", "fbWrong": "Wrong! The answer was {a}.", "fbTime": "Time's up! The answer was {a}.", "lsRight": "Correct: {a}", "lsWrong": "Not quite. Answer: {a}", "lsTime": "Time ran out. Answer: {a}", "timeRanOut": "(time ran out)", "blank": "(blank)", "letters": "ABCD", "optLabel": "{l}) {o}", "resWin": "{s} defeats Sensei {t}!", "resLose": "Sensei {t} wins this round", "subFlawless": "Flawless victory: not a single wrong answer.", "subWin": "The student surpasses the master. Review the misses below to stay sharp.", "subLose": "Every wrong answer is a lesson. Study the review below and try again.", "revRight": "Answered {a}", "revWrong": "Answered {g}. Correct: {c}", "hudQ": "QUESTION", "senseiName": "Sensei {t}", "introTitle": "SENSEI vs SHINOBI", "ironTeacher": "THE IRON TEACHER", "shinobiStudent": "THE SHINOBI STUDENT", "round1": "ROUND 1", "fight": "FIGHT!", "mv_katana": "IAI LIGHTNING SLASH", "mv_shuriken": "SHURIKEN STORM", "mv_nunchaku": "NUNCHAKU FURY", "mv_kusarigama": "CHAIN SICKLE SNARE", "mv_kick": "WHIRLWIND KICK", "mv_shadow": "SHADOW STEP", "mv_storm": "AUTUMN LEAF STORM", "mv_ruler": "RULER OF LAW", "mv_chalk": "CHALK BARRAGE", "mv_book": "TEXTBOOK SLAM", "mv_punch": "DETENTION PUNCH", "finalExam": "FINAL EXAM", "senseiFinisher": "SENSEI FINISHER", "popHit": ["WHAM!", "POW!", "SMACK!", "CRACK!"], "popSmall": ["WHAP!", "BAP!", "THOK!"], "popChalk": ["TAK!", "TOK!", "PAK!"], "pw_slash": "SLASH!", "pw_thunk": "THUNK!", "pw_krak": "KRAK!", "pw_knee": "KNEE!", "pw_kick": "KICK!", "pw_behind": "BEHIND YOU!", "pw_whack": "WHACK!", "pw_chalked": "CHALKED!", "pw_smack": "SMACK!", "pw_detention": "DETENTION!", "lost": "LOST {w}!", "w_katana": "KATANA", "w_nunchaku": "NUNCHAKU", "w_shuriken": "SHURIKEN", "w_kusarigama": "KUSARIGAMA", "finishHim": "FINISH HIM!", "seeMe": "SEE ME AFTER CLASS", "senseiWins": "SENSEI WINS", "hitBooks": "{s}, time to hit the books!", "wins": "{s} WINS", "flawless": "FLAWLESS VICTORY", "surpasses": "THE STUDENT SURPASSES THE MASTER", "shobuSub": "SHOBU ARI", "v_sensei": "Sensei {t}", "v_round": "Round one.", "v_fight": "Fight!", "v_finish": "Finish him!", "v_dismissed": "Class dismissed.", "v_wins": "{s} wins!", "v_flawless": "{s} wins. Flawless victory!", "v_lines": ["Wrong answer!", "See me after class!", "Did you even study?", "Pop quiz!", "Detention!"], "v_kiai": ["Hi-yah!", "Hah!", "Eiyah!"], "viewL": "Graphics", "view3d": "3D", "view2d": "2D classic (for slower computers)", "streak": "{n} IN A ROW!"}, ar: {"h1a": "\u0627\u0644\u0633\u064a\u0646\u0633\u064a", "h1vs": "\u0636\u062f", "h1b": "\u0627\u0644\u0634\u064a\u0646\u0648\u0628\u064a", "tagline": "\u0645\u0628\u0627\u0631\u0632\u0629 \u0623\u0633\u0626\u0644\u0629 \u0639\u0646\u062f \u0633\u0641\u062d \u062c\u0628\u0644 \u0641\u0648\u062c\u064a. \u0643\u0644 \u0625\u062c\u0627\u0628\u0629 \u0635\u062d\u064a\u062d\u0629 \u0636\u0631\u0628\u0629 \u0646\u064a\u0646\u062c\u0627 \u0639\u0644\u0649 \u0627\u0644\u0645\u0639\u0644\u0651\u0645\u060c \u0648\u0643\u0644 \u0625\u062c\u0627\u0628\u0629 \u062e\u0627\u0637\u0626\u0629 \u062a\u064f\u0641\u0642\u062f \u0627\u0644\u0646\u064a\u0646\u062c\u0627 \u0633\u0644\u0627\u062d\u064b\u0627 \u0648\u0631\u0628\u0639 \u0635\u062d\u062a\u0647.", "senseiTitle": "\u0627\u0644\u0633\u064a\u0646\u0633\u064a", "senseiSmall": "\u0627\u0644\u0645\u0639\u0644\u0651\u0645", "teacherNameL": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0639\u0644\u0651\u0645", "teacherPh": "\u0627\u0644\u0623\u0633\u062a\u0627\u0630 \u0623\u062d\u0645\u062f", "uploadPhoto": "\u0627\u0631\u0641\u0639 \u0635\u0648\u0631\u0629 \u0627\u0644\u0645\u0639\u0644\u0651\u0645", "zoom": "\u0627\u0644\u062a\u0643\u0628\u064a\u0631", "drawnFace": "\u0627\u0633\u062a\u062e\u062f\u0645 \u0648\u062c\u0647 \u0627\u0644\u0633\u064a\u0646\u0633\u064a \u0627\u0644\u0623\u0635\u0644\u064a", "photoHint": "\u062a\u0635\u0628\u062d \u0627\u0644\u0635\u0648\u0631\u0629 \u0648\u062c\u0647 \u0627\u0644\u0645\u0642\u0627\u062a\u0644. \u0627\u0633\u062d\u0628 \u0627\u0644\u062f\u0627\u0626\u0631\u0629 \u0644\u062a\u0648\u0633\u064a\u0637 \u0627\u0644\u0648\u062c\u0647\u060c \u062b\u0645 \u0643\u0628\u0651\u0631 \u0627\u0644\u0635\u0648\u0631\u0629 \u0644\u0636\u0628\u0637\u0647\u0627.", "shinobiTitle": "\u0627\u0644\u0634\u064a\u0646\u0648\u0628\u064a", "shinobiSmall": "\u0627\u0644\u0637\u0627\u0644\u0628", "studentNameL": "\u0627\u0633\u0645 \u0627\u0644\u0637\u0627\u0644\u0628", "studentPh": "\u0633\u0627\u0631\u0629", "shinobiHint": "\u064a\u062d\u0645\u0644 \u0627\u0644\u0646\u064a\u0646\u062c\u0627 \u0623\u0631\u0628\u0639\u0629 \u0623\u0633\u0644\u062d\u0629: \u0643\u0627\u062a\u0627\u0646\u0627 \u0627\u0644\u0642\u0644\u0645 \u0648\u0627\u0644\u0646\u0646\u0634\u0627\u0643\u0648 \u0648\u0627\u0644\u0634\u0648\u0631\u064a\u0643\u0646 \u0648\u0627\u0644\u0643\u0648\u0633\u0627\u0631\u064a\u063a\u0627\u0645\u0627. \u0643\u0644 \u0625\u062c\u0627\u0628\u0629 \u062e\u0627\u0637\u0626\u0629 \u062a\u064f\u0633\u0642\u0637 \u0633\u0644\u0627\u062d\u064b\u0627 \u0648\u062a\u062e\u0635\u0645 25% \u0645\u0646 \u0635\u062d\u062a\u0647\u060c \u0648\u0643\u0644 \u0625\u062c\u0627\u0628\u0629 \u0635\u062d\u064a\u062d\u0629 \u062a\u064f\u0646\u0632\u0644 \u0636\u0631\u0628\u0629 \u062a\u062e\u0635\u0645 25% \u0645\u0646 \u0635\u062d\u0629 \u0627\u0644\u0645\u0639\u0644\u0651\u0645.", "optVoiceL": "\u0635\u0648\u062a \u0627\u0644\u0645\u0639\u0644\u0651\u0642", "optMusicL": "\u0627\u0644\u0645\u0648\u0633\u064a\u0642\u0649", "timerL": "\u0645\u0647\u0644\u0629 \u0627\u0644\u0625\u062c\u0627\u0628\u0629", "t0": "\u0628\u0644\u0627 \u062d\u062f", "t15": "15 \u062b\u0627\u0646\u064a\u0629", "t30": "30 \u062b\u0627\u0646\u064a\u0629", "t60": "60 \u062b\u0627\u0646\u064a\u0629", "scrollTitle": "\u0644\u0641\u0627\u0641\u0629 \u0627\u0644\u0623\u0633\u0626\u0644\u0629", "scrollSmall": "\u0648\u0631\u0642\u0629 Excel", "scrollHint": "\u0633\u0624\u0627\u0644 \u0648\u0627\u062d\u062f \u0641\u064a \u0643\u0644 \u0635\u0641. \u0627\u0645\u0644\u0623 \u0627\u0644\u062e\u064a\u0627\u0631\u0627\u062a \u0645\u0646 \u0623 \u0625\u0644\u0649 \u062f \u0644\u0644\u0627\u062e\u062a\u064a\u0627\u0631 \u0645\u0646 \u0645\u062a\u0639\u062f\u062f\u060c \u0648\u0636\u0639 \u062d\u0631\u0641 \u0627\u0644\u0625\u062c\u0627\u0628\u0629 (\u0623\u060c \u0628\u060c \u062c\u060c \u062f \u0623\u0648 A \u0625\u0644\u0649 D) \u0623\u0648 \u0646\u0635 \u0627\u0644\u062e\u064a\u0627\u0631 \u0641\u064a \u0639\u0645\u0648\u062f \u0627\u0644\u0625\u062c\u0627\u0628\u0629. \u0627\u062a\u0631\u0643 \u0627\u0644\u062e\u064a\u0627\u0631\u0627\u062a \u0641\u0627\u0631\u063a\u0629 \u0644\u0625\u062c\u0627\u0628\u0629 \u0645\u0643\u062a\u0648\u0628\u0629\u060c \u0648\u0627\u0641\u0635\u0644 \u0628\u064a\u0646 \u0627\u0644\u0625\u062c\u0627\u0628\u0627\u062a \u0627\u0644\u0645\u0642\u0628\u0648\u0644\u0629 \u0628\u0627\u0644\u0631\u0645\u0632 |. \u0627\u0644\u0634\u0631\u062d \u0627\u062e\u062a\u064a\u0627\u0631\u064a \u0648\u064a\u0638\u0647\u0631 \u0628\u0639\u062f \u0643\u0644 \u0625\u062c\u0627\u0628\u0629. \u064a\u0645\u0643\u0646 \u0643\u062a\u0627\u0628\u0629 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0628\u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0623\u0648 \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629.", "colQ": "\u0627\u0644\u0633\u0624\u0627\u0644", "colA": "\u0627\u0644\u062e\u064a\u0627\u0631 \u0623", "colB": "\u0627\u0644\u062e\u064a\u0627\u0631 \u0628", "colC": "\u0627\u0644\u062e\u064a\u0627\u0631 \u062c", "colD": "\u0627\u0644\u062e\u064a\u0627\u0631 \u062f", "colAns": "\u0627\u0644\u0625\u062c\u0627\u0628\u0629", "colExp": "\u0627\u0644\u0634\u0631\u062d", "ex1q": "\u0643\u0645 \u064a\u0633\u0627\u0648\u064a 7 \u00d7 8\u061f", "ex1ans": "\u0628", "ex1exp": "7 \u00d7 8 = 56", "ex2q": "\u0645\u0627 \u0645\u0631\u0628\u0639 \u0627\u0644\u0639\u062f\u062f 12\u061f", "uploadXls": "\u0627\u0631\u0641\u0639 \u0645\u0644\u0641 Excel \u0623\u0648 CSV", "tplDownload": "\u062a\u0646\u0632\u064a\u0644 \u0642\u0627\u0644\u0628 Excel", "tplCopy": "\u0646\u0633\u062e \u0635\u0641\u0648\u0641 \u0627\u0644\u0642\u0627\u0644\u0628", "loadSample": "\u062a\u062d\u0645\u064a\u0644 \u0623\u0633\u0626\u0644\u0629 \u0646\u0645\u0648\u0630\u062c\u064a\u0629", "clearQ": "\u0645\u0633\u062d \u0627\u0644\u0643\u0644", "pasteL": "\u0623\u0648 \u0627\u0644\u0635\u0642 \u0627\u0644\u0635\u0641\u0648\u0641 \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 Excel", "pastePh": "\u062d\u062f\u0651\u062f \u0627\u0644\u0635\u0641\u0648\u0641 \u0641\u064a Excel \u0648\u0627\u0646\u0633\u062e\u0647\u0627 \u062b\u0645 \u0627\u0644\u0635\u0642\u0647\u0627 \u0647\u0646\u0627", "pasteAdd": "\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0635\u0641\u0648\u0641 \u0627\u0644\u0645\u0644\u0635\u0642\u0629", "manualSummary": "\u0627\u0643\u062a\u0628 \u0633\u0624\u0627\u0644\u064b\u0627 \u064a\u062f\u0648\u064a\u064b\u0627", "mQ": "\u0627\u0644\u0633\u0624\u0627\u0644", "mA": "\u0627\u0644\u062e\u064a\u0627\u0631 \u0623", "mB": "\u0627\u0644\u062e\u064a\u0627\u0631 \u0628", "mC": "\u0627\u0644\u062e\u064a\u0627\u0631 \u062c", "mD": "\u0627\u0644\u062e\u064a\u0627\u0631 \u062f", "mAns": "\u0627\u0644\u0625\u062c\u0627\u0628\u0629 (\u062d\u0631\u0641 \u0623\u0648 \u0646\u0635)", "mExp": "\u0627\u0644\u0634\u0631\u062d (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)", "mAdd": "\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0633\u0624\u0627\u0644", "startBtn": "\u0627\u062f\u062e\u0644 \u0627\u0644\u062f\u0648\u062c\u0648", "quit": "\u062e\u0631\u0648\u062c", "typeAnswer": "\u0627\u0643\u062a\u0628 \u0625\u062c\u0627\u0628\u062a\u0643", "strike": "\u0627\u0636\u0631\u0628!", "keyhint": "\u0627\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u0641\u0627\u062a\u064a\u062d 1-4 \u0644\u0644\u0625\u062c\u0627\u0628\u0629", "correctL": "\u0635\u062d\u064a\u062d\u0629", "wrongL": "\u062e\u0627\u0637\u0626\u0629", "accL": "\u0627\u0644\u062f\u0642\u0629", "reviewTitle": "\u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u062f\u0631\u0633", "reviewSmall": "\u0643\u0644 \u0623\u0633\u0626\u0644\u0629 \u0647\u0630\u0647 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629", "rematch": "\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629", "toSetup": "\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0623\u0648 \u0627\u0644\u0645\u0642\u0627\u062a\u0644\u064a\u0646", "langLabel": "\u0627\u0644\u0644\u063a\u0629", "soundOn": "\u0627\u0644\u0635\u0648\u062a: \u064a\u0639\u0645\u0644", "soundOff": "\u0627\u0644\u0635\u0648\u062a: \u0645\u062a\u0648\u0642\u0641", "noPhoto1": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0635\u0648\u0631\u0629", "noPhoto2": "\u0633\u064a\u0638\u0647\u0631 \u0648\u062c\u0647\u0647 \u0627\u0644\u0623\u0635\u0644\u064a", "qcount": "\u0639\u062f\u062f \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u062c\u0627\u0647\u0632\u0629: {n}", "qcount1": "\u0633\u0624\u0627\u0644 \u0648\u0627\u062d\u062f \u062c\u0627\u0647\u0632", "qcountNone": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0623\u0633\u0626\u0644\u0629 \u0628\u0639\u062f: \u0633\u062a\u064f\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629", "answerItem": "\u0627\u0644\u0625\u062c\u0627\u0628\u0629: {a}", "typedItem": "\u0625\u062c\u0627\u0628\u0629 \u0645\u0643\u062a\u0648\u0628\u0629: {a}", "or": " \u0623\u0648 ", "removeQ": "\u062d\u0630\u0641 \u0627\u0644\u0633\u0624\u0627\u0644 {n}", "importAdded": "{src}: \u062a\u0645\u062a \u0625\u0636\u0627\u0641\u0629 {n} \u0645\u0646 \u0627\u0644\u0623\u0633\u0626\u0644\u0629.", "importNone": "{src}: \u0644\u0645 \u064a\u064f\u0639\u062b\u0631 \u0639\u0644\u0649 \u0623\u0633\u0626\u0644\u0629. \u062a\u062d\u0642\u0651\u0642 \u0645\u0646 \u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0623\u0639\u0645\u062f\u0629.", "importSkipped": " \u062a\u0645 \u062a\u062e\u0637\u064a {n}: {list}.", "rowNoAns": "\u0627\u0644\u0635\u0641 {r}: \u0644\u0627 \u062a\u0648\u062c\u062f \u0625\u062c\u0627\u0628\u0629", "rowBadAns": "\u0627\u0644\u0635\u0641 {r}: \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u00ab{a}\u00bb \u0644\u064a\u0633\u062a \u0645\u0646 \u0627\u0644\u062e\u064a\u0627\u0631\u0627\u062a", "xlsMissing": "\u062a\u0639\u0630\u0651\u0631 \u062a\u062d\u0645\u064a\u0644 \u0642\u0627\u0631\u0626 Excel. \u0627\u062d\u0641\u0638 \u0627\u0644\u0648\u0631\u0642\u0629 \u0628\u0635\u064a\u063a\u0629 CSV \u0648\u0627\u0631\u0641\u0639\u0647\u0627\u060c \u0623\u0648 \u0627\u0644\u0635\u0642 \u0627\u0644\u0635\u0641\u0648\u0641 \u0623\u062f\u0646\u0627\u0647.", "readErr": "\u062a\u0639\u0630\u0651\u0631\u062a \u0642\u0631\u0627\u0621\u0629 {f}: {e}", "tplStarted": "\u0628\u062f\u0623 \u062a\u0646\u0632\u064a\u0644 \u0627\u0644\u0642\u0627\u0644\u0628. \u0625\u0646 \u0644\u0645 \u064a\u064f\u0646\u0632\u064e\u0651\u0644 \u0634\u064a\u0621 \u0647\u0646\u0627\u060c \u0627\u0633\u062a\u062e\u062f\u0645 \u00ab\u0646\u0633\u062e \u0635\u0641\u0648\u0641 \u0627\u0644\u0642\u0627\u0644\u0628\u00bb \u0648\u0627\u0644\u0635\u0642\u0647\u0627 \u0641\u064a \u0648\u0631\u0642\u0629 Excel \u0641\u0627\u0631\u063a\u0629.", "tplBlocked": "\u0627\u0644\u062a\u0646\u0632\u064a\u0644 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d \u0647\u0646\u0627. \u0627\u0633\u062a\u062e\u062f\u0645 \u00ab\u0646\u0633\u062e \u0635\u0641\u0648\u0641 \u0627\u0644\u0642\u0627\u0644\u0628\u00bb \u0648\u0627\u0644\u0635\u0642\u0647\u0627 \u0641\u064a Excel.", "tplCopied": "\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0642\u0627\u0644\u0628. \u0627\u0644\u0635\u0642\u0647 \u0641\u064a \u0627\u0644\u062e\u0644\u064a\u0629 A1 \u0645\u0646 \u0648\u0631\u0642\u0629 Excel \u0641\u0627\u0631\u063a\u0629\u060c \u0648\u0633\u062a\u0648\u0636\u0639 \u0643\u0644 \u0642\u064a\u0645\u0629 \u0641\u064a \u0639\u0645\u0648\u062f\u0647\u0627.", "tplCopyFallback": "\u0627\u0644\u0646\u0633\u062e \u063a\u064a\u0631 \u0645\u062a\u0627\u062d \u0647\u0646\u0627. \u0627\u0644\u0642\u0627\u0644\u0628 \u0645\u062d\u062f\u064e\u0651\u062f \u0641\u064a \u0645\u0631\u0628\u0639 \u0627\u0644\u0644\u0635\u0642\u061b \u0627\u0636\u063a\u0637 Ctrl+C (\u0623\u0648 Cmd+C) \u0644\u0646\u0633\u062e\u0647.", "samplesLoaded": "\u062a\u0645 \u062a\u062d\u0645\u064a\u0644 {n} \u0645\u0646 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629.", "srcPasted": "\u0627\u0644\u0635\u0641\u0648\u0641 \u0627\u0644\u0645\u0644\u0635\u0642\u0629", "srcManual": "\u0625\u062f\u062e\u0627\u0644 \u064a\u062f\u0648\u064a", "qnum": "\u0627\u0644\u0633\u0624\u0627\u0644 {n}", "secs": "{n} \u062b", "fbRight": "\u0625\u062c\u0627\u0628\u0629 \u0635\u062d\u064a\u062d\u0629! \u0627\u0636\u0631\u0628 \u0627\u0644\u0622\u0646!", "fbWrong": "\u062e\u0637\u0623! \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0635\u062d\u064a\u062d\u0629: {a}.", "fbTime": "\u0627\u0646\u062a\u0647\u0649 \u0627\u0644\u0648\u0642\u062a! \u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0635\u062d\u064a\u062d\u0629: {a}.", "lsRight": "\u0635\u062d\u064a\u062d: {a}", "lsWrong": "\u0644\u064a\u0633 \u062a\u0645\u0627\u0645\u064b\u0627. \u0627\u0644\u0625\u062c\u0627\u0628\u0629: {a}", "lsTime": "\u0627\u0646\u062a\u0647\u0649 \u0627\u0644\u0648\u0642\u062a. \u0627\u0644\u0625\u062c\u0627\u0628\u0629: {a}", "timeRanOut": "(\u0627\u0646\u062a\u0647\u0649 \u0627\u0644\u0648\u0642\u062a)", "blank": "(\u0641\u0627\u0631\u063a\u0629)", "letters": "\u0623\u0628\u062c\u062f", "optLabel": "({l}) {o}", "resWin": "{s} \u064a\u0647\u0632\u0645 \u0627\u0644\u0633\u064a\u0646\u0633\u064a {t}!", "resLose": "\u0627\u0644\u0633\u064a\u0646\u0633\u064a {t} \u064a\u0641\u0648\u0632 \u0628\u0647\u0630\u0647 \u0627\u0644\u062c\u0648\u0644\u0629", "subFlawless": "\u0627\u0646\u062a\u0635\u0627\u0631 \u0643\u0627\u0645\u0644: \u0644\u0627 \u0625\u062c\u0627\u0628\u0629 \u062e\u0627\u0637\u0626\u0629 \u0648\u0627\u062d\u062f\u0629.", "subWin": "\u0627\u0644\u062a\u0644\u0645\u064a\u0630 \u062a\u0641\u0648\u0651\u0642 \u0639\u0644\u0649 \u0627\u0644\u0645\u0639\u0644\u0651\u0645. \u0631\u0627\u062c\u0639 \u0627\u0644\u0623\u062e\u0637\u0627\u0621 \u0623\u062f\u0646\u0627\u0647 \u0644\u062a\u0628\u0642\u0649 \u0645\u062a\u064a\u0642\u0638\u064b\u0627.", "subLose": "\u0643\u0644 \u0625\u062c\u0627\u0628\u0629 \u062e\u0627\u0637\u0626\u0629 \u062f\u0631\u0633. \u0627\u062f\u0631\u0633 \u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629 \u0623\u062f\u0646\u0627\u0647 \u0648\u062d\u0627\u0648\u0644 \u0645\u062c\u062f\u062f\u064b\u0627.", "revRight": "\u0623\u062c\u0628\u062a: {a}", "revWrong": "\u0623\u062c\u0628\u062a: {g}. \u0627\u0644\u0635\u062d\u064a\u062d: {c}", "hudQ": "\u0627\u0644\u0633\u0624\u0627\u0644", "senseiName": "\u0627\u0644\u0633\u064a\u0646\u0633\u064a {t}", "introTitle": "\u0627\u0644\u0633\u064a\u0646\u0633\u064a \u0636\u062f \u0627\u0644\u0634\u064a\u0646\u0648\u0628\u064a", "ironTeacher": "\u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0627\u0644\u062d\u062f\u064a\u062f\u064a", "shinobiStudent": "\u0627\u0644\u0637\u0627\u0644\u0628 \u0627\u0644\u0634\u064a\u0646\u0648\u0628\u064a", "round1": "\u0627\u0644\u062c\u0648\u0644\u0629 1", "fight": "\u0642\u0627\u062a\u0644!", "mv_katana": "\u0636\u0631\u0628\u0629 \u0627\u0644\u0628\u0631\u0642 \u0627\u0644\u062e\u0627\u0637\u0641\u0629", "mv_shuriken": "\u0639\u0627\u0635\u0641\u0629 \u0627\u0644\u0634\u0648\u0631\u064a\u0643\u0646", "mv_nunchaku": "\u063a\u0636\u0628 \u0627\u0644\u0646\u0646\u0634\u0627\u0643\u0648", "mv_kusarigama": "\u0641\u062e \u0627\u0644\u0645\u0646\u062c\u0644 \u0648\u0627\u0644\u0633\u0644\u0633\u0644\u0629", "mv_kick": "\u0631\u0643\u0644\u0629 \u0627\u0644\u0625\u0639\u0635\u0627\u0631", "mv_shadow": "\u062e\u0637\u0648\u0629 \u0627\u0644\u0638\u0644", "mv_storm": "\u0639\u0627\u0635\u0641\u0629 \u0623\u0648\u0631\u0627\u0642 \u0627\u0644\u062e\u0631\u064a\u0641", "mv_ruler": "\u0645\u0633\u0637\u0631\u0629 \u0627\u0644\u0642\u0627\u0646\u0648\u0646", "mv_chalk": "\u0648\u0627\u0628\u0644 \u0627\u0644\u0637\u0628\u0627\u0634\u064a\u0631", "mv_book": "\u0635\u0641\u0639\u0629 \u0627\u0644\u0643\u062a\u0627\u0628 \u0627\u0644\u0645\u062f\u0631\u0633\u064a", "mv_punch": "\u0644\u0643\u0645\u0629 \u0627\u0644\u0639\u0642\u0627\u0628", "finalExam": "\u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646 \u0627\u0644\u0646\u0647\u0627\u0626\u064a", "senseiFinisher": "\u0627\u0644\u0636\u0631\u0628\u0629 \u0627\u0644\u0642\u0627\u0636\u064a\u0629 \u0644\u0644\u0633\u064a\u0646\u0633\u064a", "popHit": ["\u0628\u0648\u0645!", "\u0637\u0627\u062e!", "\u0628\u0627\u0645!", "\u0643\u0631\u0627\u0643!"], "popSmall": ["\u0637\u0642!", "\u0628\u0642!", "\u0637\u062e!"], "popChalk": ["\u062a\u0643!", "\u0637\u0643!", "\u0628\u0643!"], "pw_slash": "\u0634\u064e\u0642!", "pw_thunk": "\u0637\u0642!", "pw_krak": "\u0643\u0631\u0627\u0643!", "pw_knee": "\u0631\u0643\u0628\u0629!", "pw_kick": "\u0631\u0643\u0644\u0629!", "pw_behind": "\u062e\u0644\u0641\u0643!", "pw_whack": "\u0637\u0627\u062e!", "pw_chalked": "\u0637\u0628\u0627\u0634\u064a\u0631!", "pw_smack": "\u0635\u0641\u0639\u0629!", "pw_detention": "\u0639\u0642\u0627\u0628!", "lost": "\u0633\u0642\u0637\u062a {w}!", "w_katana": "\u0627\u0644\u0643\u0627\u062a\u0627\u0646\u0627", "w_nunchaku": "\u0627\u0644\u0646\u0646\u0634\u0627\u0643\u0648", "w_shuriken": "\u0627\u0644\u0634\u0648\u0631\u064a\u0643\u0646", "w_kusarigama": "\u0627\u0644\u0643\u0648\u0633\u0627\u0631\u064a\u063a\u0627\u0645\u0627", "finishHim": "\u0623\u062c\u0647\u0632 \u0639\u0644\u064a\u0647!", "seeMe": "\u0631\u0627\u062c\u0639\u0646\u064a \u0628\u0639\u062f \u0627\u0644\u062d\u0635\u0629", "senseiWins": "\u0627\u0644\u0633\u064a\u0646\u0633\u064a \u064a\u0641\u0648\u0632", "hitBooks": "{s}\u060c \u062d\u0627\u0646 \u0648\u0642\u062a \u0627\u0644\u0645\u0630\u0627\u0643\u0631\u0629!", "wins": "{s} \u064a\u0641\u0648\u0632", "flawless": "\u0627\u0646\u062a\u0635\u0627\u0631 \u0643\u0627\u0645\u0644", "surpasses": "\u0627\u0644\u062a\u0644\u0645\u064a\u0630 \u062a\u0641\u0648\u0651\u0642 \u0639\u0644\u0649 \u0627\u0644\u0645\u0639\u0644\u0651\u0645", "shobuSub": "\u062d\u064f\u0633\u0645 \u0627\u0644\u0646\u0632\u0627\u0644", "v_sensei": "\u0627\u0644\u0633\u064a\u0646\u0633\u064a {t}", "v_round": "\u0627\u0644\u062c\u0648\u0644\u0629 \u0627\u0644\u0623\u0648\u0644\u0649.", "v_fight": "\u0642\u0627\u062a\u0644!", "v_finish": "\u0623\u062c\u0647\u0632 \u0639\u0644\u064a\u0647!", "v_dismissed": "\u0627\u0646\u062a\u0647\u062a \u0627\u0644\u062d\u0635\u0629.", "v_wins": "{s} \u064a\u0641\u0648\u0632!", "v_flawless": "{s} \u064a\u0641\u0648\u0632. \u0627\u0646\u062a\u0635\u0627\u0631 \u0643\u0627\u0645\u0644!", "v_lines": ["\u0625\u062c\u0627\u0628\u0629 \u062e\u0627\u0637\u0626\u0629!", "\u0631\u0627\u062c\u0639\u0646\u064a \u0628\u0639\u062f \u0627\u0644\u062d\u0635\u0629!", "\u0647\u0644 \u0630\u0627\u0643\u0631\u062a \u0623\u0635\u0644\u064b\u0627\u061f", "\u0627\u062e\u062a\u0628\u0627\u0631 \u0645\u0641\u0627\u062c\u0626!", "\u0639\u0642\u0627\u0628!"], "v_kiai": ["\u0647\u064a\u0651\u0627!", "\u0647\u0627\u0647!"], "viewL": "\u0627\u0644\u0631\u0633\u0648\u0645\u064a\u0627\u062a", "view3d": "\u062b\u0644\u0627\u062b\u064a \u0627\u0644\u0623\u0628\u0639\u0627\u062f", "view2d": "\u062b\u0646\u0627\u0626\u064a \u0627\u0644\u0623\u0628\u0639\u0627\u062f (\u0644\u0644\u0623\u062c\u0647\u0632\u0629 \u0627\u0644\u0623\u0628\u0637\u0623)", "streak": "{n} \u0639\u0644\u0649 \u0627\u0644\u062a\u0648\u0627\u0644\u064a!"} };
 let LANG = 'en';
 const RTL_RE = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
 function tr(lang, k, v) {
@@ -783,15 +784,13 @@ function rip(x, y, w, h, skin) {
 function drawWeapon(type, sc = 1, spin = null) {
   ctx.save(); ctx.scale(sc, sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (type === 'katana') {
-    ctx.fillStyle = '#16110f'; ctx.fillRect(-16, -4, 32, 8);
-    ctx.strokeStyle = '#e9e2d0'; ctx.lineWidth = 1.3; ctx.beginPath();
-    for (let x = -14; x < 14; x += 7) { ctx.moveTo(x, -4); ctx.lineTo(x + 3.5, 4); ctx.moveTo(x + 3.5, -4); ctx.lineTo(x, 4); }
-    ctx.stroke();
-    ell(17, 0, 3, 9, 0, '#c9a13b', '#5a4410', 1.5);
-    const bg = ctx.createLinearGradient(0, -6, 0, 4); bg.addColorStop(0, '#ffffff'); bg.addColorStop(0.5, '#c9d2dc'); bg.addColorStop(1, '#6f7a88');
-    ctx.fillStyle = bg; ctx.beginPath(); ctx.moveTo(20, -3.2); ctx.quadraticCurveTo(75, -7, 126, -10); ctx.lineTo(119, -3.5); ctx.quadraticCurveTo(72, 2.5, 20, 3.2); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = '#2b3038'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.moveTo(22, -2.3); ctx.quadraticCurveTo(75, -6, 121, -8.6); ctx.stroke();
+    ctx.fillStyle = '#f0a0a0'; ctx.fillRect(-24, -4, 7, 8); ctx.fillStyle = '#c9ccd2'; ctx.fillRect(-17, -4, 6, 8);
+    ctx.fillStyle = '#f2a81e'; ctx.fillRect(-11, -4, 28, 8); ell(18, 0, 3.5, 11, 0, '#6d7078', '#22242a', 1.5);
+    ctx.fillStyle = '#f7b52c'; ctx.beginPath(); ctx.moveTo(21, -8); ctx.lineTo(98, -8); ctx.lineTo(98, 8); ctx.lineTo(21, 8); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#d98a12'; ctx.fillRect(21, 3, 77, 5); ctx.fillStyle = '#ffd36a'; ctx.fillRect(21, -8, 77, 4);
+    ctx.fillStyle = '#ecc79a'; ctx.beginPath(); ctx.moveTo(98, -8); ctx.lineTo(118, -2.4); ctx.lineTo(118, 2.4); ctx.lineTo(98, 8); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#2b2b30'; ctx.beginPath(); ctx.moveTo(118, -2.4); ctx.lineTo(127, 0); ctx.lineTo(118, 2.4); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#3a2206'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(21, -8); ctx.lineTo(98, -8); ctx.lineTo(127, 0); ctx.lineTo(98, 8); ctx.lineTo(21, 8); ctx.closePath(); ctx.stroke();
   } else if (type === 'nunchaku') {
     const stick = (x0, x1) => { oseg([x0, 0], [x1, 0], 7, '#8a5326', '#2a1608', 3); ctx.strokeStyle = '#3a210c'; ctx.lineWidth = 2; for (const k of [0.15, 0.85]) { const x = lerp(x0, x1, k); ctx.beginPath(); ctx.moveTo(x, -4); ctx.lineTo(x, 4); ctx.stroke(); } };
     stick(-6, 30);
@@ -837,8 +836,15 @@ function drawHeld(f, j) {
 }
 
 /* ---------- ninja ---------- */
+/* Heads baked from the 3D models, facing right; used by the 2D view and the health bars. */
+const HEADS = {};
+for (const k of ['sensei', 'shinobi']) { const src = window.SVS_MODELS && window.SVS_MODELS.heads && window.SVS_MODELS.heads[k]; if (src) { HEADS[k] = new Image(); HEADS[k].src = src; } }
+function drawHead(key, x, y, size, col) {
+  const im = HEADS[key];
+  if (im && im.complete && im.naturalWidth) ctx.drawImage(im, x - size / 2, y - size / 2, size, size); else circ(x, y, size * 0.36, col, '#0b0a10', 3);
+}
 function drawNinja(f, j, p) {
-  const D = f.D, R = D.R, OUT = '#07080f', SUIT = '#27305a', SUIT2 = '#161c38', WRAP = '#a59d8c', SKIN = '#e2b089', RED = '#cf3a2c';
+  const D = f.D, R = D.R, OUT = '#07080f', SUIT = '#332e39', SUIT2 = '#1c1920', WRAP = '#4a3a5c', SKIN = '#e2b089', RED = '#443c4c', TRIM = '#9a3fd0';
   const has = w => f.weapons.includes(w) && !(f.holding && f.holding.type === w);
   const wl = -f.face * (0.6 + wind.v * 0.5);
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -850,7 +856,7 @@ function drawNinja(f, j, p) {
     for (let i = 1; i <= 10; i++) {
       const L = i * 12;
       const pt = [n0[0] + wl * L, n0[1] + i * 2.2 + Math.sin(now * 10 - i * 0.9) * i * 1.3 * (0.5 + wind.v * 0.4)];
-      seg(prev, pt, (13 - i) + (pass ? 0 : 4), pass ? (i % 3 ? RED : '#e24a36') : OUT);
+      seg(prev, pt, (13 - i) + (pass ? 0 : 4), pass ? (i % 3 ? RED : '#5a5064') : OUT);
       prev = pt;
     }
   }
@@ -858,29 +864,27 @@ function drawNinja(f, j, p) {
   ctx.save(); ctx.rotate(j.t);
   if (has('katana')) {
     const A = [-18, -4], B = [12, -D.T - 6];
-    oseg(A, B, 7, '#3b1717', OUT, 3);
+    oseg(A, B, 9, '#f2a81e', OUT, 3);
     const ang = Math.atan2(B[1] - A[1], B[0] - A[0]);
     ctx.save(); ctx.translate(B[0], B[1]); ctx.rotate(ang);
-    ell(0, 0, 2.5, 7, 0, '#c9a13b', '#5a4410', 1.2);
-    ctx.fillStyle = '#16110f'; ctx.fillRect(2, -3.5, 28, 7);
-    ctx.strokeStyle = '#e9e2d0'; ctx.lineWidth = 1; ctx.beginPath(); for (let x = 3; x < 28; x += 6) { ctx.moveTo(x, -3.5); ctx.lineTo(x + 3, 3.5); } ctx.stroke();
+    ell(0, 0, 3, 8, 0, '#6d7078', '#22242a', 1.2); ctx.fillStyle = '#f2a81e'; ctx.fillRect(2, -3.5, 20, 7); ctx.fillStyle = '#f0a0a0'; ctx.fillRect(22, -3.5, 7, 7);
     ctx.restore();
   }
   ctx.restore();
   // back arm and leg
-  const DARK = '#1b2244';
-  oseg(j.hipB, j.knB, 18, DARK, OUT); oseg(j.knB, j.ftB, 13, '#7d7769', OUT);
+  const DARK = '#231f28';
+  oseg(j.hipB, j.knB, 18, DARK, OUT); oseg(j.knB, j.ftB, 13, '#37293f', OUT);
   ell(j.ftB[0] + 6, j.ftB[1] + 2, 11, 5, 0, '#14182b', OUT, 2);
-  oseg(j.shB, j.elB, 14, DARK, OUT); oseg(j.elB, j.hB, 12, '#7d7769', OUT); circ(j.hB[0], j.hB[1], 6.5, '#c79a74', OUT, 2.5);
+  oseg(j.shB, j.elB, 14, DARK, OUT); oseg(j.elB, j.hB, 12, '#37293f', OUT); circ(j.hB[0], j.hB[1], 6.5, '#c79a74', OUT, 2.5);
   // torso
   ctx.save(); ctx.rotate(j.t);
   const TT = D.T, sw = D.shW / 2, hw = D.hipW / 2;
   ctx.beginPath(); ctx.moveTo(-hw, 4); ctx.lineTo(hw, 4);
   ctx.quadraticCurveTo(sw + 5, -TT * 0.5, sw, -TT * 0.86); ctx.quadraticCurveTo(sw * 0.7, -TT - 4, 0, -TT - 2);
   ctx.quadraticCurveTo(-sw * 0.7, -TT - 4, -sw, -TT * 0.86); ctx.quadraticCurveTo(-sw - 5, -TT * 0.5, -hw, 4); ctx.closePath();
-  const tg = ctx.createLinearGradient(-sw, 0, sw, 0); tg.addColorStop(0, SUIT2); tg.addColorStop(0.6, SUIT); tg.addColorStop(1, '#323d70');
+  const tg = ctx.createLinearGradient(-sw, 0, sw, 0); tg.addColorStop(0, SUIT2); tg.addColorStop(0.6, SUIT); tg.addColorStop(1, '#443d4c');
   ctx.fillStyle = tg; ctx.fill(); ctx.strokeStyle = OUT; ctx.lineWidth = 3.5; ctx.stroke();
-  ctx.strokeStyle = '#3f4a85'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-sw * 0.45, -TT + 2); ctx.lineTo(hw * 0.5, -TT * 0.42); ctx.moveTo(sw * 0.55, -TT + 2); ctx.lineTo(0, -TT * 0.6); ctx.stroke();
+  ctx.strokeStyle = TRIM; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-sw * 0.45, -TT + 2); ctx.lineTo(hw * 0.5, -TT * 0.42); ctx.moveTo(sw * 0.55, -TT + 2); ctx.lineTo(0, -TT * 0.6); ctx.stroke();
   // chest strap with shuriken
   oseg([sw * 0.75, -TT * 0.86], [-hw, -10], 5, '#5d3b22', OUT, 2);
   if (has('shuriken')) { for (const [x, y] of [[sw * 0.42, -TT * 0.66], [sw * 0.05, -TT * 0.45]]) { ctx.save(); ctx.translate(x, y); ctx.rotate(now * 0.5); drawWeapon('shuriken', 0.75); ctx.restore(); } }
@@ -895,28 +899,16 @@ function drawNinja(f, j, p) {
   ctx.restore();
   // front leg
   oseg(j.hipF, j.knF, 18, SUIT, OUT); oseg(j.knF, j.ftF, 13, WRAP, OUT);
-  ctx.strokeStyle = '#6e6759'; ctx.lineWidth = 1.5; for (let k = 0.25; k < 0.9; k += 0.22) { const x = lerp(j.knF[0], j.ftF[0], k), y = lerp(j.knF[1], j.ftF[1], k); ctx.beginPath(); ctx.moveTo(x - 6, y - 3); ctx.lineTo(x + 6, y + 3); ctx.stroke(); }
+  ctx.strokeStyle = TRIM; ctx.lineWidth = 2; for (let k = 0.25; k < 0.9; k += 0.22) { const x = lerp(j.knF[0], j.ftF[0], k), y = lerp(j.knF[1], j.ftF[1], k); ctx.beginPath(); ctx.moveTo(x - 6, y - 3); ctx.lineTo(x + 6, y + 3); ctx.stroke(); }
   if (f.dmg >= 4) { rip(j.knF[0], j.knF[1] - 18, 14, 8, SKIN); }
   ell(j.ftF[0] + 7, j.ftF[1] + 2, 12, 5.5, 0, '#14182b', OUT, 2);
   // head
   ctx.save(); ctx.translate(j.head[0], j.head[1]); ctx.rotate(j.ha);
-  for (let k = 0; k < 2; k++) { let pr = [-R * 0.85, -R * 0.45]; for (let i = 1; i <= 5; i++) { const pt = [-R * 0.85 + wl * i * 9, -R * 0.45 + i * 1.5 + k * 5 + Math.sin(now * 11 + i * 0.8 + k * 2) * i * 1.2]; oseg(pr, pt, 6 - i * 0.8, RED, OUT, 2); pr = pt; } }
-  circ(0, 0, R, SUIT, OUT, 3.5);
-  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R - 1.5, 0, Math.PI * 2); ctx.clip();
-  ctx.fillStyle = SKIN; ctx.fillRect(-R * 0.1, -R * 0.42, R * 1.2, R * 0.44);
-  if (f.dmg >= 1) { ctx.fillStyle = SKIN; ctx.beginPath(); ctx.moveTo(R * 0.2, 0); ctx.lineTo(R * 0.95, 0); ctx.lineTo(R * 0.7, R * 0.45); ctx.lineTo(R * 0.45, R * 0.3); ctx.closePath(); ctx.fill(); bruise(R * 0.62, R * 0.18, R * 0.35); }
-  ctx.restore();
-  ctx.strokeStyle = OUT; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-R * 0.1, -R * 0.42); ctx.lineTo(R * 1.0, -R * 0.42); ctx.moveTo(-R * 0.1, 0.02 * R); ctx.lineTo(R * 0.98, 0.02 * R); ctx.stroke();
-  const ko = f.hp <= 0 && !f.dizzy;
-  for (const ex of [R * 0.3, R * 0.75]) {
-    if (ko || f.dizzy) { ctx.strokeStyle = OUT; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ex - 4, -R * 0.26); ctx.lineTo(ex + 4, -R * 0.14); ctx.moveTo(ex + 4, -R * 0.26); ctx.lineTo(ex - 4, -R * 0.14); ctx.stroke(); }
-    else { ell(ex, -R * 0.2, 5, 3.4, 0, '#fff'); circ(ex + 1.5, -R * 0.2, 1.9, '#111'); }
-  }
-  ctx.strokeStyle = OUT; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(R * 0.12, -R * 0.4); ctx.lineTo(R * 0.45, -R * 0.3); ctx.moveTo(R * 0.6, -R * 0.3); ctx.lineTo(R * 0.95, -R * 0.4); ctx.stroke();
-  if (f.dmg >= 2) scar(R * 0.75, -R * 0.55, R * 0.62, R * 0.05);
-  if (f.dmg >= 3) bruise(R * 0.3, -R * 0.2, R * 0.3, 0.7);
-  ctx.fillStyle = RED; ctx.strokeStyle = OUT; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, R + 1, -Math.PI * 0.95, -Math.PI * 0.12); ctx.arc(0, 0, R - 7, -Math.PI * 0.12, -Math.PI * 0.95, true); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#c0c6d0'; ctx.fillRect(R * 0.05, -R * 0.82, 9, 6);
+  drawHead('shinobi', R * 0.1, -R * 0.35, R * 3.7, SUIT);
+  if (f.dmg >= 1) bruise(R * 1.05, -R * 0.1, R * 0.3);
+  if (f.dmg >= 2) scar(R * 0.45, -R * 0.75, R * 0.35, -R * 0.05);
+  if (f.dmg >= 3) bruise(R * 0.4, -R * 0.2, R * 0.32, 0.8);
+  if (f.dizzy || f.hp <= 0) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; for (const ex of [R * 0.45, R * 1.1]) { ctx.beginPath(); ctx.moveTo(ex - 5, -R * 0.55); ctx.lineTo(ex + 5, -R * 0.2); ctx.moveTo(ex + 5, -R * 0.55); ctx.lineTo(ex - 5, -R * 0.2); ctx.stroke(); } }
   ctx.restore();
   // front arm, then weapon in hand
   oseg(j.shF, j.elF, 14, SUIT, OUT); oseg(j.elF, j.hF, 12, WRAP, OUT);
@@ -936,7 +928,7 @@ function drawChain(f, j) {
 
 /* ---------- teacher ---------- */
 function drawTeacher(f, j, p) {
-  const D = f.D, R = D.R, OUT = '#1a1210', SHIRT = '#efe9dc', SHIRT2 = '#cfc5af', SKIN = '#d9a27a', SKIN2 = '#b37a54', PANTS = '#3c404d', PANTS2 = '#2b2e38', SHOE = '#3a2316', TIE = '#a8232b';
+  const D = f.D, R = D.R, OUT = '#1a1210', SUIT = '#343137', SUIT2 = '#232126', SKIN = '#dca27e', SKIN2 = '#b37a54', PANTS = '#312e34', PANTS2 = '#232126', SHOE = '#17151a';
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (f.aura > 0) {
     const c = [0, -D.T * 0.6], g = ctx.createRadialGradient(c[0], c[1], 20, c[0], c[1], 210);
@@ -947,41 +939,24 @@ function drawTeacher(f, j, p) {
   // back leg
   oseg(j.hipB, j.knB, 32, PANTS2, OUT); oseg(j.knB, j.ftB, 28, PANTS2, OUT); shoe(j.ftB);
   // back arm
-  tArm(j.shB, j.elB, j.hB, SHIRT2, '#c08a63', OUT, f, false);
+  tArm(j.shB, j.elB, j.hB, SUIT2, '#c08a63', OUT, f, false);
   // torso
   ctx.save(); ctx.rotate(j.t);
   const TT = D.T, sw = D.shW / 2, hw = D.hipW / 2;
   ctx.beginPath(); ctx.moveTo(-hw, 6); ctx.lineTo(hw, 6);
   ctx.quadraticCurveTo(sw * 0.98, -TT * 0.42, sw, -TT * 0.84); ctx.quadraticCurveTo(sw * 0.82, -TT - 6, sw * 0.25, -TT);
   ctx.lineTo(-sw * 0.25, -TT); ctx.quadraticCurveTo(-sw * 0.82, -TT - 6, -sw, -TT * 0.84); ctx.quadraticCurveTo(-sw * 0.98, -TT * 0.42, -hw, 6); ctx.closePath();
-  const tg = ctx.createLinearGradient(-sw, 0, sw, 0); tg.addColorStop(0, SHIRT2); tg.addColorStop(0.55, SHIRT); tg.addColorStop(1, '#fbf7ee');
+  const tg = ctx.createLinearGradient(-sw, 0, sw, 0); tg.addColorStop(0, SUIT2); tg.addColorStop(0.6, SUIT); tg.addColorStop(1, '#454149');
   ctx.fillStyle = tg; ctx.fill(); ctx.strokeStyle = OUT; ctx.lineWidth = 4; ctx.stroke();
   ctx.save(); ctx.clip();
-  // worn look: sweat stain, patch, creases
-  ell(sw * 0.7, -TT * 0.62, 16, 22, 0, 'rgba(214,190,110,.35)');
-  ctx.fillStyle = '#c9b48d'; ctx.fillRect(-hw * 0.9, -TT * 0.3, 22, 20); ctx.strokeStyle = '#7a6440'; ctx.setLineDash([2, 3]); ctx.lineWidth = 1.4; ctx.strokeRect(-hw * 0.9 + 2, -TT * 0.3 + 2, 18, 16); ctx.setLineDash([]);
-  ctx.strokeStyle = 'rgba(120,100,70,.45)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(-sw * 0.28, -TT * 0.66, sw * 0.42, 0.25, Math.PI - 0.5); ctx.moveTo(sw * 0.62, -TT * 0.62); ctx.arc(sw * 0.3, -TT * 0.66, sw * 0.42, 0.25, Math.PI - 0.25); ctx.stroke();
-  for (let r = 0; r < 3; r++) { ctx.beginPath(); ctx.moveTo(-6, -TT * 0.36 + r * 14); ctx.quadraticCurveTo(-18, -TT * 0.32 + r * 14, -26, -TT * 0.36 + r * 14); ctx.moveTo(14, -TT * 0.36 + r * 14); ctx.quadraticCurveTo(26, -TT * 0.32 + r * 14, 34, -TT * 0.36 + r * 14); ctx.stroke(); }
+  // open shirt between the lapels
+  ctx.fillStyle = '#ece8ea'; ctx.beginPath(); ctx.moveTo(-sw * 0.3, -TT - 4); ctx.lineTo(sw * 0.42, -TT - 4); ctx.lineTo(sw * 0.12, -TT * 0.36); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#161418'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-sw * 0.3, -TT); ctx.lineTo(-sw * 0.34, -TT * 0.66); ctx.lineTo(sw * 0.12, -TT * 0.36); ctx.lineTo(sw * 0.5, -TT * 0.66); ctx.lineTo(sw * 0.42, -TT); ctx.moveTo(sw * 0.12, -TT * 0.36); ctx.lineTo(sw * 0.1, 4); ctx.stroke();
   if (f.dmg >= 1) { rip(sw * 0.72, -TT * 0.8, 30, 16, SKIN); bruise(sw * 0.72, -TT * 0.8, 12, 0.6); }
   if (f.dmg >= 2) { rip(2, -TT * 0.3, 42, 22, SKIN); ctx.strokeStyle = SKIN2; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(4, -TT * 0.36); ctx.lineTo(4, -TT * 0.22); ctx.moveTo(-10, -TT * 0.3); ctx.lineTo(18, -TT * 0.3); ctx.stroke(); scratch(-4, -TT * 0.33, 22, 0.5, 3); }
   if (f.dmg >= 3) { rip(-sw * 0.5, -TT * 0.62, 32, 18, SKIN); bruise(-sw * 0.5, -TT * 0.62, 14); }
   ctx.restore();
-  // collar, buttons, loosened tie, belt
-  ctx.fillStyle = '#fff'; ctx.strokeStyle = OUT; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(-sw * 0.25, -TT); ctx.lineTo(-2, -TT + 22); ctx.lineTo(-sw * 0.38, -TT + 10); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(sw * 0.25, -TT); ctx.lineTo(6, -TT + 22); ctx.lineTo(sw * 0.4, -TT + 10); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#d8cdb3'; for (let b = 0; b < 4; b++) if (b !== 2) circ(9, -TT * 0.62 + b * 18, 2.4, '#d8cdb3', '#7f745c', 1);
-  const tsw = Math.sin(now * 2.3) * 0.08 - f.face * wind.v * 0.12 * -1;
-  ctx.save(); ctx.translate(4, -TT + 16); ctx.rotate(0.12 + tsw);
-  const tieLen = f.dmg >= 3 ? 34 : 64;
-  ctx.fillStyle = TIE; ctx.strokeStyle = OUT; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(-6, -6); ctx.lineTo(6, -6); ctx.lineTo(4, 4); ctx.lineTo(-4, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(-4, 4); ctx.lineTo(4, 4); ctx.lineTo(9, tieLen - 8); ctx.lineTo(f.dmg >= 3 ? 3 : 0, tieLen + (f.dmg >= 3 ? -2 : 0)); ctx.lineTo(f.dmg >= 3 ? -2 : -9, tieLen - 8); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-2, 14); ctx.lineTo(5, 24); ctx.moveTo(-4, 30); ctx.lineTo(6, 42); ctx.stroke();
-  ctx.restore();
-  ctx.fillStyle = '#2a1a12'; ctx.fillRect(-hw - 1, -8, hw * 2 + 2, 13); ctx.strokeStyle = OUT; ctx.lineWidth = 2; ctx.strokeRect(-hw - 1, -8, hw * 2 + 2, 13);
-  ctx.fillStyle = '#c9a13b'; ctx.fillRect(4, -7, 14, 11);
+  circ(sw * 0.16, -TT * 0.28, 3, '#0f0d11'); circ(sw * 0.15, -TT * 0.12, 3, '#0f0d11');
   ctx.restore();
   // front leg
   oseg(j.hipF, j.knF, 34, PANTS, OUT); oseg(j.knF, j.ftF, 30, PANTS, OUT);
@@ -992,20 +967,21 @@ function drawTeacher(f, j, p) {
   oseg([j.neck[0], j.neck[1] + 8], j.head, 36, SKIN, OUT);
   drawTeacherHead(f, j, R, OUT, SKIN);
   // front arm and held item
-  tArm(j.shF, j.elF, j.hF, SHIRT, SKIN, OUT, f, true);
+  tArm(j.shF, j.elF, j.hF, SUIT, SKIN, OUT, f, true);
   drawHeld(f, j);
 }
 function tArm(sh, el, hd, sleeve, skin, OUT, f, front) {
   const a = Math.atan2(el[1] - sh[1], el[0] - sh[0]);
   oseg(sh, el, 32, sleeve, OUT);
   ctx.save(); ctx.translate(lerp(sh[0], el[0], 0.5), lerp(sh[1], el[1], 0.5)); ctx.rotate(a);
-  ell(0, -5, 24, 19, 0, sleeve, OUT, 3.5); ell(-2, -9, 12, 7, 0, 'rgba(255,255,255,.35)');
+  ell(0, -5, 24, 19, 0, sleeve, OUT, 3.5); ell(-2, -9, 12, 7, 0, 'rgba(255,255,255,.08)');
   if (f.dmg >= 4 && front) { rip(2, -2, 24, 14, '#d9a27a'); }
   ctx.restore();
-  oseg(el, hd, 25, skin, OUT);
+  oseg(el, hd, 25, sleeve, OUT);
   const m = [lerp(el[0], hd[0], 0.3), lerp(el[1], hd[1], 0.3)];
-  circ(m[0], m[1], 15, skin);
-  ctx.save(); ctx.translate(el[0], el[1]); ctx.rotate(a); ell(0, 0, 9, 18, 0, '#e4dccb', OUT, 2.5); ctx.restore();
+  circ(m[0], m[1], 15, sleeve);
+  oseg([lerp(el[0], hd[0], 0.72), lerp(el[1], hd[1], 0.72)], [lerp(el[0], hd[0], 0.8), lerp(el[1], hd[1], 0.8)], 24, '#f1eef0', OUT, 2);
+  ctx.save(); ctx.translate(el[0], el[1]); ctx.rotate(a); ell(0, 0, 7, 15, 0, sleeve); ctx.restore();
   if (f.dmg >= 2 && front) { bruise(lerp(el[0], hd[0], 0.55), lerp(el[1], hd[1], 0.55), 11); }
   circ(hd[0], hd[1], 16, skin, OUT, 3);
   ctx.strokeStyle = 'rgba(80,40,20,.5)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(hd[0], hd[1], 9, -0.6, 0.9); ctx.stroke();
@@ -1026,21 +1002,8 @@ function drawTeacherHead(f, j, R, OUT, SKIN) {
     ctx.restore();
     if (ko) { ctx.font = `bold ${R * 0.5}px Rubik, Cairo, sans-serif`; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 3; ctx.textAlign = 'center'; for (const x of [-R * 0.38, R * 0.38]) { ctx.strokeText('x', x, -R * 0.05); ctx.fillText('x', x, -R * 0.05); } ctx.textAlign = 'left'; }
   } else {
-    ell(R * 0.08, R * 0.32, R * 0.86, R * 0.72, 0, SKIN, OUT, 4);
-    circ(0, 0, R, SKIN, OUT, 4);
-    ell(R * 0.08, R * 0.32, R * 0.8, R * 0.66, 0, SKIN);
-    ctx.fillStyle = 'rgba(70,50,40,.25)'; for (let i = 0; i < 26; i++) { const a = rand(0.3, 2.6), r = rand(0.55, 0.95) * R; ctx.fillRect(Math.cos(a) * r + R * 0.1, Math.sin(a) * r * 0.9 + R * 0.12, 1.4, 1.4); }
-    ctx.fillStyle = '#3e322c'; ctx.beginPath(); ctx.arc(0, 0, R + 1, Math.PI * 1.02, Math.PI * 1.98); ctx.lineTo(R * 0.85, -R * 0.42); ctx.quadraticCurveTo(0, -R * 0.62, -R * 0.95, -R * 0.15); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#7d7069'; ctx.fillRect(-R * 0.75, -R * 0.55, R * 0.18, R * 0.35);
-    ell(-R * 0.5, R * 0.02, R * 0.16, R * 0.24, 0, SKIN, OUT, 2.5);
-    ctx.strokeStyle = '#2a201b'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(R * 0.12, -R * 0.36); ctx.lineTo(R * 0.85, -R * 0.2); ctx.stroke();
-    if (ko) { ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(R * 0.4, -R * 0.15); ctx.lineTo(R * 0.62, R * 0.05); ctx.moveTo(R * 0.62, -R * 0.15); ctx.lineTo(R * 0.4, R * 0.05); ctx.stroke(); }
-    else { ell(R * 0.52, -R * 0.06, 4.5, 3.5, 0, '#1a1210'); }
-    ctx.strokeStyle = '#1b1b1b'; ctx.lineWidth = 3; circ(R * 0.52, -R * 0.06, R * 0.27, 'rgba(200,230,255,.18)', '#1b1b1b', 3);
-    ctx.beginPath(); ctx.moveTo(R * 0.25, -R * 0.08); ctx.lineTo(-R * 0.4, -R * 0.12); ctx.moveTo(R * 0.79, -R * 0.08); ctx.lineTo(R * 0.98, -R * 0.1); ctx.stroke();
-    ctx.fillStyle = SKIN; ctx.strokeStyle = OUT; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(R * 0.92, -R * 0.02); ctx.quadraticCurveTo(R * 1.22, R * 0.2, R * 0.92, R * 0.26); ctx.stroke();
-    ctx.fillStyle = '#3e322c'; ctx.beginPath(); ctx.moveTo(R * 0.35, R * 0.38); ctx.quadraticCurveTo(R * 0.7, R * 0.22, R * 1.0, R * 0.36); ctx.quadraticCurveTo(R * 0.7, R * 0.5, R * 0.35, R * 0.38); ctx.fill();
-    ctx.strokeStyle = '#4a1d18'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(R * 0.45, R * 0.62); ctx.quadraticCurveTo(R * 0.7, R * (ko ? 0.72 : 0.52), R * 0.92, R * 0.6); ctx.stroke();
+    drawHead('sensei', R * 0.05, -R * 0.12, R * 2.7, SKIN);
+    if (ko) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; for (const ex of [R * 0.3, R * 0.8]) { ctx.beginPath(); ctx.moveTo(ex - 5, -R * 0.4); ctx.lineTo(ex + 5, -R * 0.1); ctx.moveTo(ex + 5, -R * 0.4); ctx.lineTo(ex - 5, -R * 0.1); ctx.stroke(); } }
     teacherFaceDamage(f, R, false);
   }
   ctx.restore();
@@ -1433,9 +1396,9 @@ function drawBar(x, y, w, f, right, name) {
   const px = right ? x + w + 44 : x - 44, py = y + 12;
   ctx.save(); circ(px, py, 30, '#1a1018', '#e6aa3f', 3);
   ctx.beginPath(); ctx.arc(px, py, 27, 0, Math.PI * 2); ctx.clip();
-  if (!right) { circ(px, py + 4, 24, '#27305a'); ctx.fillStyle = '#e2b089'; ctx.fillRect(px - 20, py - 4, 40, 10); ell(px + 2, py + 1, 4, 3, 0, '#fff'); ell(px + 12, py + 1, 4, 3, 0, '#fff'); ctx.fillStyle = '#cf3a2c'; ctx.fillRect(px - 24, py - 14, 48, 6); }
+  if (!right) drawHead('shinobi', px - 3, py + 3, 62, '#332e39');
   else if (S.face) ctx.drawImage(S.face, px - 27, py - 27, 54, 54);
-  else { circ(px, py + 4, 22, '#d9a27a'); ctx.fillStyle = '#3e322c'; ctx.fillRect(px - 22, py - 20, 44, 12); circ(px - 6, py + 2, 6, null, '#111', 2); circ(px + 8, py + 2, 6, null, '#111', 2); ctx.fillStyle = '#3e322c'; ctx.fillRect(px - 8, py + 12, 18, 4); }
+  else { ctx.save(); ctx.translate(px, py + 4); ctx.scale(-1, 1); drawHead('sensei', 0, 0, 62, '#dca27e'); ctx.restore(); }
   if (f.dmg > 0) bruise(px + (right ? -8 : 8), py, 10, 0.25 * f.dmg);
   ctx.restore();
 }
@@ -1565,9 +1528,8 @@ function withCtx(g, fn) { const prev = ctx; ctx = g; try { fn(); } finally { ctx
 function init3D() {
   if (R3.tried) return R3.ok;
   R3.tried = true;
-  if (!window.THREE) return false;
+  if (!window.THREE || !window.SVS_MODELS) return false;
   try {
-    UPV = new THREE.Vector3(0, 1, 0);
     const renderer = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPreference: 'high-performance' });
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.setClearColor(0x271f4b);
@@ -1752,10 +1714,8 @@ function starShape(r1, r2, n) { const s = new THREE.Shape(); for (let i = 0; i <
 function weaponMesh(type, mat) {
   const g = new THREE.Group(), steel = mat || new THREE.MeshPhongMaterial({ color: 0xd5dde6, specular: 0xffffff, shininess: 90 });
   const M = c => mat || lambert(c);
-  if (type === 'katana') {
-    g.add(mk(new THREE.BoxGeometry(0.32, 0.07, 0.06), M(0x16110f)));
-    const ts = mk(new THREE.CylinderGeometry(0.09, 0.09, 0.02, 14), M(0xc9a13b)); ts.rotation.z = Math.PI / 2; ts.position.x = 0.17; g.add(ts);
-    const blade = mk(new THREE.BoxGeometry(1.05, 0.055, 0.012), steel); blade.position.set(0.71, 0.02, 0); blade.rotation.z = 0.04; g.add(blade);
+  if (type === 'katana') { // the Shinobi's own pencil sword
+    const M = model('shinobi'), b = mk(M.sword, mat || modelMat(M)); b.scale.setScalar(M.scale); g.add(b);
   } else if (type === 'nunchaku') {
     const wood = M(0x8a5326);
     const s1 = mk(new THREE.CylinderGeometry(0.035, 0.035, 0.36, 8), wood); s1.rotation.z = Math.PI / 2; s1.position.x = 0.12; g.add(s1);
@@ -1778,256 +1738,177 @@ function weaponMesh(type, mat) {
   } else if (type === 'chalk') {
     const c = mk(new THREE.CylinderGeometry(0.03, 0.03, 0.17, 8), M(0xffffff)); c.rotation.z = Math.PI / 2; g.add(c);
   }
-  const TIPS = { katana: [[1.22, 0.03], [0.3, 0]], ruler: [[1.38, 0], [0.2, 0]], book: [[0.5, 0.42], [0.1, 0]], kusarigama: [[0.32, 0.4], [0.26, 0]] };
+  const TIPS = { katana: [[1.35, 0], [0.35, 0]], ruler: [[1.38, 0], [0.2, 0]], book: [[0.5, 0.42], [0.1, 0]], kusarigama: [[0.32, 0.4], [0.26, 0]] };
   if (TIPS[type]) { const tip = new THREE.Object3D(), base = new THREE.Object3D(); tip.position.set(TIPS[type][0][0], TIPS[type][0][1], 0); base.position.set(TIPS[type][1][0], TIPS[type][1][1], 0); g.add(tip, base); g.userData.tip = tip; g.userData.base = base; }
   if (type === 'nunchaku') { const tip = new THREE.Object3D(); tip.position.x = 0.44; g.userData.hinge.add(tip); g.userData.tip = tip; g.userData.base = g.userData.hinge; }
   return g;
 }
 
-/* ---------- fighter rigs ---------- */
+/* ---------- fighter rigs: the Sensei and Shinobi models, skinned to 14 bones ----------
+   models.js holds the geometry. Bones are flat siblings posed in model units each frame:
+   the 2D choreography supplies limb directions, the models supply their own proportions. */
+const BONES = ['hips', 'chest', 'head', 'uaR', 'laR', 'uaL', 'laL', 'thR', 'shR', 'ftR', 'thL', 'shL', 'ftL', 'scarf'];
+const modelCache = {};
+function unpack64(s, Type) { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new Type(u.buffer); }
+function floats(s) { return Float32Array.from(unpack64(s, Int16Array), v => v / 30000); }
+function model(key) {
+  if (modelCache[key]) return modelCache[key];
+  const d = window.SVS_MODELS[key], att = (g, n, arr, size, norm) => g.setAttribute(n, new THREE.BufferAttribute(arr, size, norm));
+  const geo = new THREE.BufferGeometry(), pos = floats(d.pos), nor = unpack64(d.nor, Int8Array), si = unpack64(d.si, Uint8Array), sw = unpack64(d.sw, Uint8Array);
+  att(geo, 'position', pos, 3); att(geo, 'normal', nor, 3, true); att(geo, 'uv', unpack64(d.uv, Uint16Array), 2, true);
+  att(geo, 'skinIndex', si, 4); att(geo, 'skinWeight', sw, 4, true); geo.setIndex(new THREE.BufferAttribute(unpack64(d.idx, Uint16Array), 1));
+  // the overlay repeats the front-facing triangles with a planar projection, for face photo and battle damage
+  const vi = unpack64(d.ovv, Uint16Array), take = (src, n) => { const o = new src.constructor(vi.length * n); vi.forEach((v, i) => { for (let k = 0; k < n; k++) o[i * n + k] = src[v * n + k]; }); return o; };
+  const ov = new THREE.BufferGeometry();
+  att(ov, 'position', take(pos, 3), 3); att(ov, 'normal', take(nor, 3), 3, true); att(ov, 'uv', unpack64(d.ovuv, Uint16Array), 2, true);
+  att(ov, 'skinIndex', take(si, 4), 4); att(ov, 'skinWeight', take(sw, 4), 4, true); ov.setIndex(new THREE.BufferAttribute(unpack64(d.ovi, Uint16Array), 1));
+  const L = new THREE.TextureLoader(), map = L.load(d.map), nmap = L.load(d.nmap); map.anisotropy = 8;
+  const J = {}; for (const k in d.joints) J[k] = new THREE.Vector3(...d.joints[k]);
+  let sword = null;
+  if (d.sword) { sword = new THREE.BufferGeometry(); att(sword, 'position', floats(d.sword.pos), 3); att(sword, 'normal', unpack64(d.sword.nor, Int8Array), 3, true); att(sword, 'uv', unpack64(d.sword.uv, Uint16Array), 2, true); sword.setIndex(new THREE.BufferAttribute(unpack64(d.sword.idx, Uint16Array), 1)); }
+  return (modelCache[key] = { geo, ov, map, nmap, J, scale: d.scale, headBox: d.head, sword, swordTip: d.sword ? d.sword.tip : 0 });
+}
+function modelMat(M) { const m = new THREE.MeshPhongMaterial({ map: M.map, normalMap: M.nmap, shininess: 14, specular: 0x15151a }); m.color.setScalar(1.35); return m; }
 function buildRig(isN, ghost = false, scene = null) {
-  const rig = { isN, ghost, mats: [], held: {}, stow: {}, decals: [], faceKey: '' };
-  const root = new THREE.Group(); rig.root = root;
-  const gm = ghost ? new THREE.MeshBasicMaterial({ color: isN ? 0x9fd8ff : 0xffb38a, transparent: true, opacity: 0.35, depthWrite: false }) : null;
-  rig.ghostMat = gm;
-  const M = c => { if (gm) return gm; const m = lambert(c); rig.mats.push(m); return m; };
-  const part = (geo, mat) => { const m = mk(geo, mat, !ghost); root.add(m); return m; };
-  const cyl = (r, mat) => part(new THREE.CylinderGeometry(r, r * 0.9, 1, 12), mat);
-  const ball = (r, mat) => part(new THREE.SphereGeometry(r, 14, 10), mat);
-  const D = isN
-    ? { sx: 0.17, sy: 0.42, sz: 0.25, shY: 0.3, shZ: 0.2, hipY: -0.36, hipZ: 0.1, R: 0.24, yaw: 0.55, ua: 0.075, la: 0.065, th: 0.095, sh: 0.075, hand: 0.075 }
-    : { sx: 0.42, sy: 0.6, sz: 0.68, shY: 0.42, shZ: 0.6, hipY: -0.5, hipZ: 0.25, R: 0.42, yaw: 0.5, ua: 0.15, la: 0.125, th: 0.17, sh: 0.15, hand: 0.165 };
-  rig.D = D;
-  const skin = M(0xd9a27a);
-  const suit = isN ? M(0x27305a) : M(0xefe9dc);
-  const limbA = isN ? M(0x1f274a) : M(0xefe9dc);
-  const fore = isN ? M(0xa59d8c) : skin;
-  const leg = isN ? M(0x27305a) : M(0x3c404d);
-  const shin = isN ? M(0xa59d8c) : M(0x3c404d);
-  // torso: pivot aligned to the spine, then mirrored by facing, then yawed toward the camera
-  rig.torso = new THREE.Group(); root.add(rig.torso);
-  rig.mirror = new THREE.Group(); rig.torso.add(rig.mirror);
-  rig.yaw = new THREE.Group(); rig.yaw.rotation.y = D.yaw; rig.mirror.add(rig.yaw);
-  const body = mk(new THREE.SphereGeometry(1, 20, 14), suit, !ghost); body.scale.set(D.sx, D.sy, D.sz); rig.yaw.add(body);
-  if (!ghost) {
-    if (isN) {
-      const sash = mk(new THREE.CylinderGeometry(1, 1, 0.11, 20), M(0xcf3a2c)); sash.scale.set(D.sx * 0.98, 1, D.sz * 0.86); sash.position.y = -0.25; rig.yaw.add(sash);
-      const strap = mk(new THREE.BoxGeometry(0.05, 0.85, 0.05), M(0x5d3b22)); strap.position.set(D.sx * 0.9, 0.02, 0.02); strap.rotation.x = 0.7; rig.yaw.add(strap);
-      rig.stow.katana = weaponMesh('katana'); rig.stow.katana.position.set(-D.sx * 1.15, -0.3, 0); rig.stow.katana.rotation.z = 1.25; rig.yaw.add(rig.stow.katana);
-      rig.stow.shuriken = weaponMesh('shuriken'); rig.stow.shuriken.position.set(D.sx * 0.92, 0.12, 0.08); rig.stow.shuriken.rotation.y = Math.PI / 2; rig.yaw.add(rig.stow.shuriken);
-      rig.stow.nunchaku = weaponMesh('nunchaku'); rig.stow.nunchaku.position.set(-D.sx * 0.5, -0.3, D.sz * 0.85); rig.stow.nunchaku.rotation.z = -1.7; rig.yaw.add(rig.stow.nunchaku);
-      const sheathG = new THREE.Group(); sheathG.position.copy(rig.stow.katana.position); sheathG.rotation.copy(rig.stow.katana.rotation);
-      const sheath = mk(new THREE.CylinderGeometry(0.042, 0.034, 1.02, 10), M(0x3b1717)); sheath.rotation.z = Math.PI / 2; sheath.position.x = 0.72; sheathG.add(sheath); rig.yaw.add(sheathG);
-      rig.stow.katana.children[2].visible = false;
-      rig.stow.kusarigama = weaponMesh('kusarigama'); rig.stow.kusarigama.position.set(D.sx * 0.5, -0.3, -D.sz * 0.85); rig.stow.kusarigama.rotation.z = 1.1; rig.yaw.add(rig.stow.kusarigama);
-    } else {
-      const belt = mk(new THREE.CylinderGeometry(1, 1, 0.12, 24), M(0x2a1a12)); belt.scale.set(D.sx * 0.86, 1, D.sz * 0.72); belt.position.y = -0.47; rig.yaw.add(belt);
-      const buckle = mk(new THREE.BoxGeometry(0.03, 0.1, 0.12), M(0xc9a13b)); buckle.position.set(D.sx * 0.86, -0.47, 0); rig.yaw.add(buckle);
-      rig.tie = new THREE.Group(); rig.tie.position.set(D.sx * 0.9, 0.42, 0.04); rig.yaw.add(rig.tie);
-      const knot = mk(new THREE.BoxGeometry(0.05, 0.08, 0.1), M(0xa8232b)); rig.tie.add(knot);
-      rig.tieBlade = mk(new THREE.BoxGeometry(0.03, 0.62, 0.13), M(0xa8232b)); rig.tieBlade.position.y = -0.34; rig.tie.add(rig.tieBlade);
-      for (const s of [-1, 1]) { const c = mk(new THREE.ConeGeometry(0.08, 0.2, 3), M(0xffffff)); c.position.set(D.sx * 0.75, 0.5, s * 0.12); c.rotation.z = Math.PI; c.rotation.x = s * 0.5; rig.yaw.add(c); }
-      const patch = mk(new THREE.BoxGeometry(0.02, 0.16, 0.16), M(0xc9b48d)); patch.position.set(D.sx * 0.6, -0.25, -0.38); patch.rotation.y = -0.6; rig.yaw.add(patch);
-      for (const s of [-1, 1]) {
-        const pec = mk(new THREE.SphereGeometry(1, 14, 10), suit); pec.scale.set(0.13, 0.17, 0.24); pec.position.set(D.sx * 0.8, 0.22, s * 0.26); rig.yaw.add(pec);
-        const trap = mk(new THREE.SphereGeometry(1, 12, 8), suit); trap.scale.set(0.2, 0.13, 0.22); trap.position.set(-0.04, D.sy * 0.86, s * 0.3); rig.yaw.add(trap);
-      }
-    }
-  }
-  // head: sphere wrapped with a painted face texture
-  rig.head = new THREE.Group(); root.add(rig.head);
-  rig.headMirror = new THREE.Group(); rig.head.add(rig.headMirror);
-  rig.headYaw = new THREE.Group(); rig.headYaw.rotation.y = D.yaw + 0.2; rig.headMirror.add(rig.headYaw);
-  if (!ghost) {
-    rig.face = canvasTex(512, 256, () => {});
-    rig.face.tex.wrapS = THREE.RepeatWrapping;
-    const hm = lambert(0xffffff, { map: rig.face.tex }); rig.mats.push(hm);
-    rig.headMesh = mk(new THREE.SphereGeometry(D.R, 32, 20), hm); rig.headYaw.add(rig.headMesh);
-    if (isN) {
-      rig.tails = [0, 1].map(k => ribbon(5, 0xcf3a2c)); rig.tails.forEach(t => root.add(t));
-      rig.scarf = ribbon(10, 0xcf3a2c); root.add(rig.scarf);
-      const hood = mk(new THREE.ConeGeometry(0.11, 0.3, 12), M(0x27305a)); hood.position.set(-D.R * 0.92, -0.02, 0); hood.rotation.z = Math.PI / 2; rig.headYaw.add(hood);
-    } else {
-      const ear = M(0xc8916a);
-      for (const s of [-1, 1]) { const e = mk(new THREE.SphereGeometry(0.08, 10, 8), ear); e.scale.set(0.6, 1, 0.5); e.position.set(0, -0.02, s * D.R * 0.97); rig.headYaw.add(e); }
-    }
-  } else {
-    rig.headMesh = mk(new THREE.SphereGeometry(D.R, 16, 12), gm, false); rig.headYaw.add(rig.headMesh);
-  }
-  rig.neck = cyl(isN ? 0.08 : 0.17, skin);
-  rig.uaF = cyl(D.ua, limbA); rig.uaB = cyl(D.ua, limbA); rig.laF = cyl(D.la, fore); rig.laB = cyl(D.la, fore);
-  rig.elF = ball(D.ua * 0.95, limbA); rig.elB = ball(D.ua * 0.95, limbA);
-  rig.hF = ball(D.hand, isN ? M(0xc79a74) : skin); rig.hB = ball(D.hand, isN ? M(0xc79a74) : skin);
-  rig.shF = ball(isN ? D.ua * 1.15 : 0.25, suit); rig.shB = ball(isN ? D.ua * 1.15 : 0.25, suit);
-  if (isN && !ghost) { const gm2 = M(0x6d7280); rig.gdF = cyl(0.077, gm2); rig.gdB = cyl(0.077, gm2); rig.sgF = cyl(0.088, gm2); rig.sgB = cyl(0.088, gm2); }
-  if (!isN) { rig.biF = ball(0.19, limbA); rig.biB = ball(0.19, limbA); rig.cuffF = ball(0.15, M(0xe4dccb)); rig.cuffB = ball(0.15, M(0xe4dccb)); }
-  rig.thF = cyl(D.th, leg); rig.thB = cyl(D.th, leg); rig.shnF = cyl(D.sh, shin); rig.shnB = cyl(D.sh, shin);
-  rig.knF = ball(D.th * 0.95, leg); rig.knB = ball(D.th * 0.95, leg);
-  const shoeM = isN ? M(0x14182b) : M(0x3a2316);
-  rig.ftF = ball(1, shoeM); rig.ftB = ball(1, shoeM);
-  for (const ft of [rig.ftF, rig.ftB]) ft.scale.set(isN ? 0.13 : 0.24, isN ? 0.06 : 0.09, isN ? 0.08 : 0.13);
-  if (!ghost) {
+  const M = model(isN ? 'shinobi' : 'sensei'), rig = { isN, ghost, M, mats: [], held: {}, stow: {}, faceKey: '', bones: {} };
+  const root = new THREE.Group(), body = new THREE.Group(); rig.root = root; root.add(body);
+  const list = BONES.map(n => { const b = new THREE.Bone(); b.position.copy(M.J[n]); body.add(b); rig.bones[n] = b; return b; });
+  body.updateMatrixWorld(true);
+  const skel = new THREE.Skeleton(list), skinned = (geo, mat) => { const m = new THREE.SkinnedMesh(geo, mat); m.bind(skel, new THREE.Matrix4()); m.frustumCulled = false; body.add(m); return m; };
+  if (ghost) { rig.ghostMat = new THREE.MeshBasicMaterial({ color: isN ? 0xc79bff : 0xffb38a, transparent: true, opacity: 0.35, depthWrite: false }); skinned(M.geo, rig.ghostMat); }
+  else {
+    const mat = modelMat(M); rig.mats.push(mat); skinned(M.geo, mat).castShadow = true;
+    rig.face = canvasTex(1536, 768, () => {});
+    const om = new THREE.MeshPhongMaterial({ map: rig.face.tex, transparent: true, depthWrite: false, shininess: 8, specular: 0x111111, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    rig.mats.push(om); rig.overlay = skinned(M.ov, om); rig.overlay.visible = false; rig.overlay.renderOrder = 1;
     for (const w of isN ? ['katana', 'nunchaku', 'shuriken', 'kusarigama'] : ['ruler', 'book', 'chalk']) { const m = weaponMesh(w); m.visible = false; root.add(m); rig.held[w] = m; }
+    if (isN) {
+      rig.backpack = new THREE.Group(); rig.hipBelt = new THREE.Group(); root.add(rig.backpack, rig.hipBelt);
+      const hang = (w, parent, x, y, z, rx, ry, rz) => { const m = weaponMesh(w); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); if (w !== 'katana') m.scale.setScalar(0.7); parent.add(m); rig.stow[w] = m; };
+      hang('katana', rig.backpack, 0.3, -0.12, -0.33, 0, 0, 2.45);
+      hang('shuriken', rig.backpack, -0.14, 0.14, 0.33, -0.2, 0, 0.3);
+      hang('nunchaku', rig.hipBelt, -0.36, 0.1, 0.08, 0, 0.2, -1.75);
+      hang('kusarigama', rig.hipBelt, 0.36, 0.08, 0.1, 0, 0.4, 1.9);
+    }
   }
+  body.scale.setScalar(M.scale);
   root.visible = false;
   (scene || R3.scene).add(root);
   return rig;
 }
-function ribbon(n, color) {
-  const geo = new THREE.PlaneGeometry(1, 1, n, 1);
-  const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide }));
-  m.castShadow = true; m.frustumCulled = false; m.userData.n = n;
-  return m;
-}
-function setRibbon(m, pts, width) {
-  const p = m.geometry.attributes.position, n = m.userData.n;
-  for (let i = 0; i <= n; i++) {
-    const q = pts[i], w = width * (1 - i / (n + 1) * 0.6);
-    p.setXYZ(i, q.x, q.y + w / 2, q.z); p.setXYZ(i + n + 1, q.x, q.y - w / 2, q.z);
-  }
-  p.needsUpdate = true; m.geometry.computeVertexNormals();
-}
-let UPV = null;
-function place(mesh, a, b) {
-  const d = new THREE.Vector3().subVectors(b, a), len = d.length() || 1e-4;
-  mesh.position.copy(a).addScaledVector(d, 0.5);
-  mesh.quaternion.setFromUnitVectors(UPV, d.multiplyScalar(1 / len));
-  mesh.scale.set(1, len, 1);
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+function rotY(a) { return new THREE.Quaternion(0, Math.sin(a / 2), 0, Math.cos(a / 2)); }
+function rotZ(a) { return new THREE.Quaternion(0, 0, Math.sin(a / 2), Math.cos(a / 2)); }
+/* Turns a limb from its rest direction to a target one. The bulk happens in the fight plane, which stays stable overhead. */
+function aim(base, rest, dir) {
+  const v = rest.clone().applyQuaternion(base), q = rotZ(Math.atan2(dir.y, dir.x) - Math.atan2(v.y, v.x)).multiply(base);
+  return new THREE.Quaternion().setFromUnitVectors(rest.clone().applyQuaternion(q), dir).multiply(q);
 }
 function poseRig(rig, f, p) {
-  const D = rig.D;
-  const j = joints(f, p);
-  const w = pt => toWorld(f, j, pt, p);
-  const d2 = (a, b) => { const A = w(a), B = w(b); return new THREE.Vector3((B[0] - A[0]) / U, -(B[1] - A[1]) / U, 0); };
-  const hip2 = w([0, 0]), neck2 = w(j.neck), head2 = w(j.head);
-  const hip3 = to3(hip2[0], hip2[1]), neck3 = to3(neck2[0], neck2[1]);
-  rig.torso.position.copy(hip3).lerp(neck3, 0.5);
-  rig.torso.quaternion.setFromUnitVectors(UPV, new THREE.Vector3().subVectors(neck3, hip3).normalize());
-  rig.mirror.scale.x = f.face;
-  rig.torso.updateMatrixWorld(true);
-  const tp = (y, z) => rig.yaw.localToWorld(new THREE.Vector3(0, y, z));
-  const sF = tp(D.shY, D.shZ), sB = tp(D.shY, -D.shZ), pF = tp(D.hipY, D.hipZ), pB = tp(D.hipY, -D.hipZ);
-  const eF = sF.clone().add(d2(j.shF, j.elF)), hF = eF.clone().add(d2(j.elF, j.hF));
-  const eB = sB.clone().add(d2(j.shB, j.elB)), hB = eB.clone().add(d2(j.elB, j.hB));
-  const kF = pF.clone().add(d2(j.hipF, j.knF)), fF = kF.clone().add(d2(j.knF, j.ftF));
-  const kB = pB.clone().add(d2(j.hipB, j.knB)), fB = kB.clone().add(d2(j.knB, j.ftB));
-  place(rig.uaF, sF, eF); place(rig.laF, eF, hF); place(rig.uaB, sB, eB); place(rig.laB, eB, hB);
-  place(rig.thF, pF, kF); place(rig.shnF, kF, fF); place(rig.thB, pB, kB); place(rig.shnB, kB, fB);
-  rig.shF.position.copy(sF); rig.shB.position.copy(sB); rig.elF.position.copy(eF); rig.elB.position.copy(eB);
-  rig.hF.position.copy(hF); rig.hB.position.copy(hB); rig.knF.position.copy(kF); rig.knB.position.copy(kB);
-  if (rig.gdF) { place(rig.gdF, eF.clone().lerp(hF, 0.3), eF.clone().lerp(hF, 0.85)); place(rig.gdB, eB.clone().lerp(hB, 0.3), eB.clone().lerp(hB, 0.85)); place(rig.sgF, kF.clone().lerp(fF, 0.2), kF.clone().lerp(fF, 0.8)); place(rig.sgB, kB.clone().lerp(fB, 0.2), kB.clone().lerp(fB, 0.8)); }
-  if (rig.biF) { rig.biF.position.copy(sF).lerp(eF, 0.45); rig.biB.position.copy(sB).lerp(eB, 0.45); rig.cuffF.position.copy(eF); rig.cuffB.position.copy(eB); }
-  const fwd = f.face * (rig.isN ? 0.07 : 0.11);
-  rig.ftF.position.set(fF.x + fwd, fF.y, fF.z); rig.ftB.position.set(fB.x + fwd, fB.y, fB.z);
-  rig.ftF.rotation.z = rig.ftB.rotation.z = -p.rot * f.face * (p.gs < 0.5 ? 1 : 0);
-  const head3 = to3(head2[0], head2[1]);
-  rig.head.position.copy(head3);
-  rig.head.rotation.z = -f.face * (j.ha + p.rot);
-  rig.headMirror.scale.x = f.face;
-  place(rig.neck, neck3, head3.clone().lerp(neck3, 0.35));
+  const { J, scale } = rig.M, B = rig.bones, s = f.face, lying = 1 - clamp(p.gs, 0, 1), R = p.rot;
+  const j = joints(f, p), w = pt => toWorld(f, j, pt, p);
+  const d2 = (a, b, z) => { const A = w(a), C = w(b); return new THREE.Vector3(C[0] - A[0], A[1] - C[1], 0).normalize().setZ(z).normalize(); };
+  const sub = (a, b) => new THREE.Vector3().subVectors(J[a], J[b]);
+  const facing = phi => rotY(Math.atan2(s * Math.cos(phi), Math.sin(phi)));
+  const near = s > 0 ? 'R' : 'L', far = s > 0 ? 'L' : 'R';
+  // the far leg spreads away from the camera, the near one toward it
+  const legs = [[near, d2(j.hipF, j.knF, 0.16), d2(j.knF, j.ftF, 0.05), p.th2, p.th2 + p.sh2], [far, d2(j.hipB, j.knB, -0.16), d2(j.knB, j.ftB, -0.05), p.th1, p.th1 + p.sh1]];
+  const armF = [d2(j.shF, j.elF, 0.12), d2(j.elF, j.hF, 0.02)], armB = [d2(j.shB, j.elB, -0.1), d2(j.elB, j.hB, 0.06)];
+  const twist = clamp((armF[0].x + armF[1].x - armB[0].x - armB[1].x) * s * 0.2, -0.35, 0.5) * (1 - lying);
+  const phi = lerp(0.62, 1.45, lying);
+  const qHips = rotZ(-s * (R + j.t * 0.4)).multiply(facing(phi + 0.05)), qChest = rotZ(-s * (R + j.t)).multiply(rotY(s * twist)).multiply(facing(phi));
+  const qHead = rotZ(-s * (j.ha + R)).multiply(facing(lerp(rig.isN ? 0.72 : 0.8, 1.45, lying)));
+  let drop = 0;
+  for (const [side, , , a, b] of legs) { const l1 = sub('sh' + side, 'th' + side).length(), l2 = sub('ft' + side, 'sh' + side).length(); drop = Math.max(drop, (l1 * Math.cos(a) + l2 * Math.cos(b)) * 0.985); }
+  const thY = J.hips.y - J.thR.y, sole = J.ftR.y;
+  const hip = new THREE.Vector3((w([0, 0])[0] - W / 2) / U / scale, (drop + thY + sole) * p.gs - p.y / U / scale + lying * (rig.isN ? 0.17 : 0.21), 0);
+  const put = (n, pos, q) => { B[n].position.copy(pos); B[n].quaternion.copy(q); };
+  const from = (pos, q, a, b) => sub(a, b).applyQuaternion(q).add(pos);
+  put('hips', hip, qHips);
+  const chest = from(hip, qHips, 'chest', 'hips'); put('chest', chest, qChest);
+  const head = from(chest, qChest, 'head', 'chest'); put('head', head, qHead);
+  const flat = rotZ(-s * R).multiply(facing(phi + 0.1));
+  const world = v => v.clone().multiplyScalar(scale), out = {};
+  let low = 1e3;
+  for (const [side, d1, dd2, , shinA] of legs) {
+    const th = 'th' + side, sh = 'sh' + side, ft = 'ft' + side, r1 = sub(sh, th).normalize(), r2 = sub(ft, sh).normalize();
+    const pt = from(hip, qHips, th, 'hips'), q1 = aim(qHips, r1, d1), pk = from(pt, q1, sh, th), q2 = aim(q1, r2, dd2), pf = from(pk, q2, ft, sh);
+    put(th, pt, q1); put(sh, pk, q2);
+    const bent = rotZ(s * shinA).multiply(rotZ(-s * R)).multiply(facing(phi + 0.1));
+    put(ft, pf, flat.clone().slerp(bent, smooth(0.35, 1.2, Math.abs(shinA)) * (1 - lying * 0.5)));
+    low = Math.min(low, pf.y - sole);
+    if (side === near) { out.kF = pk; out.fF = pf; }
+  }
+  for (const [side, [d1, dd2], key] of [[near, armF, 'F'], [far, armB, 'B']]) {
+    const ua = 'ua' + side, la = 'la' + side, r1 = sub(la, ua).normalize(), r2 = sub('wr' + side, la).normalize();
+    const pa = from(chest, qChest, ua, 'chest'), q1 = aim(qChest, r1, d1), pe = from(pa, q1, la, ua), q2 = aim(q1, r2, dd2);
+    put(ua, pa, q1); put(la, pe, q2);
+    out['e' + key] = pe; out['h' + key] = pe.clone().addScaledVector(dd2, sub('wr' + side, la).length() + (rig.isN ? 0.035 : 0.045));
+  }
+  const sway = Math.sin(now * 5.2) * 0.13 * wind.v + Math.sin(now * 3.1) * 0.06;
+  const qs = rig.isN ? qChest : qHips, sp = rig.isN ? from(chest, qChest, 'scarf', 'chest') : from(hip, qHips, 'scarf', 'hips');
+  put('scarf', sp, qs.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(sway * (rig.isN ? 0.5 : 0.25), sway * (rig.isN ? 1 : 0), sway * (rig.isN ? 0.9 : 0.3)))));
+  // feet never sink through the courtyard, and stand exactly on it when planted
+  const planted = p.gs > 0.99 && Math.abs(R) < 0.01, lift = planted ? -low - p.y / U / scale : Math.max(0, -low * p.gs);
+  if (Math.abs(lift) > 1e-5) { for (const n of BONES) B[n].position.y += lift; for (const k in out) out[k].y += lift; }
   if (rig.ghost) return;
-  // held weapon follows the forearm
-  const holdType = f.holding && f.holding.type;
+  const eF = world(out.eF), hF = world(out.hF), kF = world(out.kF), fF = world(out.fF);
+  // he keeps the pencil sword in hand unless another weapon is out
+  let holdType = f.holding && f.holding.type;
+  if (!holdType && rig.isN && !f.chain && f.weapons.includes('katana')) holdType = 'katana';
   for (const k in rig.held) {
     const m = rig.held[k]; m.visible = k === holdType;
     if (!m.visible) continue;
     const dir = new THREE.Vector3().subVectors(hF, eF);
     m.position.copy(hF);
-    m.rotation.set(0, 0, Math.atan2(dir.y, dir.x) - f.face * (f.holding.off || 0));
-    m.scale.set(1, f.face, 1);
+    m.rotation.set(0, 0, Math.atan2(dir.y, dir.x) - s * (f.holding ? f.holding.off || 0 : rig.isN ? 0.45 : 0));
+    m.scale.set(1, s, 1);
     if (m.userData.hinge) m.userData.hinge.rotation.z = f.spin ? now * 30 : -1.3;
   }
   for (const k in rig.stow) rig.stow[k].visible = f.weapons.includes(k) && holdType !== k;
+  if (rig.backpack) { rig.backpack.position.copy(world(B.chest.position)); rig.backpack.quaternion.copy(qChest); rig.hipBelt.position.copy(world(B.hips.position)); rig.hipBelt.quaternion.copy(qHips); }
   if (rig.trail) { const src = trailSource(rig, f, eF, hF, kF, fF); updateTrail(rig.trail, src && src[0], src && src[1]); }
-  if (rig.tie) rig.tie.rotation.x = Math.sin(now * 2.3) * 0.12 + wind.v * 0.08;
-  if (rig.scarf) {
-    const n0 = neck3.clone(); n0.y -= 0.05;
-    const pts = [];
-    for (let i = 0; i <= 10; i++) pts.push(new THREE.Vector3(n0.x - i * 0.11 * (0.6 + wind.v * 0.45), n0.y - i * 0.02 + Math.sin(now * 10 - i * 0.9) * i * 0.012, n0.z - 0.05 + Math.sin(now * 7 - i) * i * 0.008));
-    setRibbon(rig.scarf, pts, 0.12);
-    rig.tails.forEach((t, k) => {
-      const b = head3.clone(); b.y += D.R * 0.45; b.x -= f.face * D.R * 0.6;
-      const tp2 = []; for (let i = 0; i <= 5; i++) tp2.push(new THREE.Vector3(b.x - i * 0.08 * (0.6 + wind.v * 0.4), b.y - i * 0.015 - k * 0.04 + Math.sin(now * 11 + i * 0.8 + k * 2) * i * 0.012, b.z - 0.1 + k * 0.03));
-      setRibbon(t, tp2, 0.05);
-    });
-  }
-  // hit flash and rage aura via emissive
   const fl = f.flash * 0.85, au = f.aura || 0;
   for (const m of rig.mats) m.emissive.setRGB(fl + au * 0.35, fl + au * 0.06, fl);
-  paintFace(rig, f);
-  if (rig.dmgShown !== f.dmg) setDecals(rig, f);
-}
-function setDecals(rig, f) {
-  for (const d of rig.decals) d.parent.remove(d);
-  rig.decals = []; rig.dmgShown = f.dmg;
-  if (!f.dmg) return;
-  const D = rig.D, sc = rig.isN ? 0.6 : 1;
-  const po = n => ({ polygonOffset: true, polygonOffsetFactor: n, polygonOffsetUnits: n });
-  const skinM = lambert(0xd9a27a, po(-2)), bruiseM = lambert(0x4a2058, { transparent: true, opacity: 0.82, depthWrite: false, ...po(-4) }), scarM = lambert(0x9a1418, po(-6));
-  const spots = rig.isN ? [[0.25, 0.4], [-0.2, 1.2], [0.55, 1.0], [-0.45, 0.3]] : [[0.3, 0.45], [-0.15, 0.85], [0.55, 1.15], [-0.4, 0.2]];
-  const add = (geo, mat, yf, az, lift, spin) => {
-    const k = Math.sqrt(Math.max(0, 1 - yf * yf)), p = new THREE.Vector3(D.sx * k * Math.cos(az), yf * D.sy, D.sz * k * Math.sin(az));
-    const n = new THREE.Vector3(p.x / (D.sx * D.sx), p.y / (D.sy * D.sy), p.z / (D.sz * D.sz)).normalize();
-    const m = new THREE.Mesh(geo, mat); m.position.copy(p).addScaledVector(n, lift); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n); m.rotateZ(spin);
-    rig.yaw.add(m); rig.decals.push(m);
-  };
-  for (let i = 0; i < f.dmg; i++) {
-    const [yf, az] = spots[i];
-    add(new THREE.CircleGeometry(0.12 * sc, 7), skinM, yf, az, 0.004, rand(0, 6));
-    add(new THREE.CircleGeometry(0.07 * sc, 16), bruiseM, yf, az, 0.008, 0);
-    add(new THREE.PlaneGeometry(0.22 * sc, 0.018 * sc), scarM, yf + 0.06, az + 0.08, 0.012, rand(-0.8, 0.8));
-  }
+  paintDamage(rig, f);
 }
 let photoVersion = 0;
-function paintFace(rig, f) {
-  const key = [f.dmg, f.hp <= 0 && !f.dizzy, f.dizzy, rig.isN ? 0 : photoVersion].join('|');
-  rig.face.tex.repeat.x = f.face; rig.face.tex.offset.x = f.face < 0 ? 0.5 : 0;
+/* Left half of the overlay is a head close-up, right half the whole body; both use model units. */
+function paintDamage(rig, f) {
+  const ko = f.hp <= 0 && !f.dizzy, photoOn = !rig.isN && !!S.face;
+  const key = [f.dmg, ko, f.dizzy, rig.isN ? 0 : photoVersion].join('|');
   if (key === rig.faceKey) return;
   rig.faceKey = key;
-  const g = rig.face.g;
-  if (rig.isN) paintNinjaFace(g, f); else paintTeacherFace(g, f);
+  rig.overlay.visible = f.dmg > 0 || ko || photoOn;
+  if (!rig.overlay.visible) return;
+  const g = rig.face.g, S2 = 768, [hx, hy, hs] = rig.M.headBox, isN = rig.isN;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, S2 * 2, S2);
+  const head = (x, y, unit, fn) => { g.save(); g.beginPath(); g.rect(0, 0, S2, S2); g.clip(); const k = S2 / hs; g.translate(S2 / 2 + (x - hx) * k, S2 / 2 - (y - hy) * k); g.scale(unit * k / 40, unit * k / 40); fn(); g.restore(); };
+  const spot = (x, y, unit, fn) => { g.save(); g.beginPath(); g.rect(S2, 0, S2, S2); g.clip(); g.translate(S2 + (x + 0.5) * S2, (1 - y) * S2); g.scale(unit * S2 / 40, unit * S2 / 40); fn(); g.restore(); };
+  if (photoOn) {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const q = c.getContext('2d');
+    q.drawImage(S.face, 0, 0, 256, 256); q.globalCompositeOperation = 'destination-in';
+    const fade = q.createRadialGradient(128, 128, 88, 128, 128, 126); fade.addColorStop(0, '#000'); fade.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = fade; q.fillRect(0, 0, 256, 256);
+    head(0, 0.868, 0.082, () => g.drawImage(c, -40, -48, 80, 96));
+  }
+  withCtx(g, () => {
+    const cross = (x, y, r) => { g.lineCap = 'round'; for (const [col, lw] of [['#fff', r * 0.75], ['#1a0c10', r * 0.4]]) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(x - r, y - r); g.lineTo(x + r, y + r); g.moveTo(x + r, y - r); g.lineTo(x - r, y + r); g.stroke(); } };
+    if (isN) {
+      head(0.04, 0.70, 0.12, () => {
+        if (f.dmg >= 1) { bruise(34, 14, 12, 0.85); scratch(33, 12, 12, 0.5, 2); }
+        if (f.dmg >= 2) scar(-34, -18, -20, 18);
+        if (f.dmg >= 3) { bruise(-30, 14, 13, 0.85); scratch(4, -4, 10, -0.4, 2); }
+        if (f.dmg >= 4) bruise(24, -18, 11, 0.8);
+        if (ko) { cross(-26, 4, 9); cross(25, 0, 9); }
+      });
+    } else head(0, 0.87, 0.075, () => { teacherFaceDamage(f, 40, true); if (ko) { cross(-15, -16, 6); cross(15, -16, 6); } });
+    const skin = isN ? '#e2a77c' : '#dca27e';
+    const wounds = isN
+      ? [[-0.045, 0.47, 0.05], [0.09, 0.40, 0.04], [-0.15, 0.22, 0.05], [0.17, 0.21, 0.05]]
+      : [[-0.10, 0.70, 0.05], [0.085, 0.58, 0.055], [-0.03, 0.44, 0.045], [0.095, 0.27, 0.05]];
+    for (let i = 0; i < Math.min(4, f.dmg); i++) { const [x, y, u] = wounds[i]; spot(x, y, u, () => { g.rotate(i * 0.9 - 0.6); rip(0, 0, 46, 24, skin); bruise(4, 0, 13, 0.75); scratch(-4, -3, 22, 0.25, 3); }); }
+  });
   rig.face.tex.needsUpdate = true;
-}
-function paintNinjaFace(g, f) {
-  g.fillStyle = '#27305a'; g.fillRect(0, 0, 512, 256);
-  g.fillStyle = '#cf3a2c'; g.fillRect(0, 62, 512, 22); g.fillStyle = '#c0c6d0'; g.fillRect(112, 64, 32, 18);
-  g.fillStyle = '#e2b089'; g.fillRect(56, 100, 144, 44);
-  withCtx(g, () => {
-    if (f.dmg >= 1) { g.fillStyle = '#e2b089'; g.beginPath(); g.moveTo(150, 144); g.lineTo(200, 144); g.lineTo(186, 186); g.lineTo(160, 176); g.closePath(); g.fill(); bruise(176, 160, 20); }
-    const ko = f.hp <= 0 && !f.dizzy;
-    for (const ex of [100, 156]) {
-      if (ko || f.dizzy) { g.strokeStyle = '#07080f'; g.lineWidth = 4; g.beginPath(); g.moveTo(ex - 9, 112); g.lineTo(ex + 9, 130); g.moveTo(ex + 9, 112); g.lineTo(ex - 9, 130); g.stroke(); }
-      else { ell(ex, 122, 14, 9, 0, '#fff'); circ(ex + 3, 122, 5, '#111'); }
-    }
-    g.strokeStyle = '#07080f'; g.lineWidth = 5; g.beginPath(); g.moveTo(78, 104); g.lineTo(118, 112); g.moveTo(138, 112); g.lineTo(178, 104); g.stroke();
-    if (f.dmg >= 2) scar(164, 92, 150, 150);
-    if (f.dmg >= 3) bruise(100, 122, 22, 0.7);
-  });
-}
-function paintTeacherFace(g, f) {
-  g.fillStyle = '#d9a27a'; g.fillRect(0, 0, 512, 256);
-  g.fillStyle = '#3e322c'; g.fillRect(0, 0, 512, 40);
-  const R = 40, sc = 78 / R;
-  withCtx(g, () => {
-    g.save(); g.translate(128, 130);
-    if (S.face) {
-      g.save(); g.beginPath(); g.arc(0, 0, 78, 0, Math.PI * 2); g.clip(); g.drawImage(S.face, -78, -78, 156, 156); g.restore();
-      const fade = g.createRadialGradient(0, 0, 60, 0, 0, 80); fade.addColorStop(0, 'rgba(217,162,122,0)'); fade.addColorStop(1, 'rgba(217,162,122,1)');
-      g.fillStyle = fade; g.beginPath(); g.arc(0, 0, 80, 0, Math.PI * 2); g.fill();
-    } else {
-      g.strokeStyle = '#2a201b'; g.lineWidth = 9; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(-58, -34); g.lineTo(-14, -26); g.moveTo(14, -26); g.lineTo(58, -34); g.stroke();
-      for (const x of [-34, 34]) { circ(x, -6, 24, 'rgba(200,230,255,.18)', '#1b1b1b', 5); if (f.hp > 0) ell(x, -6, 7, 6, 0, '#1a1210'); }
-      g.beginPath(); g.moveTo(-10, -8); g.lineTo(10, -8); g.stroke();
-      g.fillStyle = '#c08a63'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(14, 26, -4, 30); g.fill();
-      g.fillStyle = '#3e322c'; g.beginPath(); g.moveTo(-40, 42); g.quadraticCurveTo(0, 26, 40, 42); g.quadraticCurveTo(0, 56, -40, 42); g.fill();
-      g.strokeStyle = '#4a1d18'; g.lineWidth = 5; g.beginPath(); g.moveTo(-24, 66); g.quadraticCurveTo(0, f.hp <= 0 ? 76 : 56, 24, 66); g.stroke();
-      g.fillStyle = 'rgba(70,50,40,.3)'; const r = seeded(3); for (let i = 0; i < 70; i++) g.fillRect(-60 + r() * 120, 30 + r() * 50, 2, 2);
-    }
-    if (f.hp <= 0) { g.font = 'bold 40px Rubik, sans-serif'; g.textAlign = 'center'; g.lineWidth = 6; g.strokeStyle = '#000'; g.fillStyle = '#fff'; for (const x of [-34, 34]) { g.strokeText('x', x, 6); g.fillText('x', x, 6); } }
-    g.scale(sc, sc); teacherFaceDamage(f, R, true);
-    g.restore();
-  });
 }
 
 /* ---------- per-frame sync ---------- */
@@ -2310,7 +2191,7 @@ function drawPortraits3() {
     if (!w || !h) continue;
     if (p.w !== w || p.h !== h) { p.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); p.renderer.setSize(w, h, false); p.camera.aspect = w / h; p.camera.updateProjectionMatrix(); p.w = w; p.h = h; }
     poseRig(p.rig, p.f, p.f.pose);
-    const hip = to3(p.f.homeX + p.f.pose.x, GROUND), tgt = new THREE.Vector3(hip.x, p.rig.isN ? 1.1 : 1.6, 0), d = p.rig.isN ? 5.0 : 7.2;
+    const hip = to3(p.f.homeX + p.f.pose.x, GROUND), tgt = new THREE.Vector3(hip.x, p.rig.isN ? 1.22 : 1.5, 0), d = p.rig.isN ? 5.9 : 7.0;
     p.camera.position.set(tgt.x + Math.sin(p.yaw + Math.sin(rnow * 0.4) * 0.08) * d, tgt.y + 0.45, Math.cos(p.yaw) * d);
     p.camera.lookAt(tgt);
     p.shadow.position.set(hip.x, 0.005, 0);
@@ -2772,7 +2653,7 @@ async function ninjaFinisher() {
   await wait(2600, true);
   await tween(G, { ko: 0 }, 400, E.inOut, true);
   N.face = -1;
-  await pose(N, NP.victory, 400, E.back);
+  await pose(N, { ...NP.victory, x: 1105 - N.homeX }, 400, E.back);
   banner(t('wins', { s: S.student.toUpperCase() }), { sub: t(N.hp === 100 ? 'flawless' : 'surpasses'), size: 100, y: H * 0.8, dur: 3.2 });
   sayT(N.hp === 100 ? 'v_flawless' : 'v_wins', { s: S.student }, { pitch: 0.4, rate: 0.85 });
   await wait(2400, true);
